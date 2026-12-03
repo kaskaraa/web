@@ -8,9 +8,10 @@ export default function Navbar() {
           <strong>Kaskaraa</strong> Instruments
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1 text-[0.9375rem]">
-          <Link href="/#story" className="hidden sm:inline px-3 py-2 hover:text-accent">Story</Link>
+          <Link href="/#journey" className="hidden md:inline px-3 py-2 hover:text-accent">Journey</Link>
+          <Link href="/#problem" className="hidden md:inline px-3 py-2 hover:text-accent">Problem</Link>
+          <Link href="/#approach" className="hidden md:inline px-3 py-2 hover:text-accent">Approach</Link>
           <Link href="/#team" className="hidden sm:inline px-3 py-2 hover:text-accent">Team</Link>
-          <Link href="/about" className="hidden md:inline px-3 py-2 hover:text-accent">About</Link>
           <Link href="/#contact" className="pill ml-2 !min-h-9 !px-4 hover:bg-ink hover:text-paper">Contact</Link>
         </nav>
       </div>

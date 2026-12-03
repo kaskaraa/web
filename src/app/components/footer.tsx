@@ -12,7 +12,6 @@ export default function Footer() {
             <span className="text-tint-2">Automation for the histology lab</span>
           </p>
           <p className="flex flex-col gap-1.5">
-            <Link href="/#story" className="hover:text-paper">Story</Link>
             <Link href="/team" className="hover:text-paper">Team</Link>
             <Link href="/about" className="hover:text-paper">About</Link>
           </p>
@@ -24,6 +23,17 @@ export default function Footer() {
             Montreal, Quebec
             <br />
             &copy; {new Date().getFullYear()} Kaskaraa Instruments Inc.
+          </p>
+          <p className="col-span-2 md:col-span-4 text-base">
+            Member of the{" "}
+            <a href="https://www.district3.co" target="_blank" rel="noopener noreferrer" className="underline decoration-tint-2/40 hover:text-paper">
+              District 3 Innovation Centre
+            </a>
+            , Concordia University. Partner:{" "}
+            <a href="https://linktr.ee/thinkscioutreach" target="_blank" rel="noopener noreferrer" className="underline decoration-tint-2/40 hover:text-paper">
+              ThinkSci Outreach
+            </a>
+            .
           </p>
         </div>
       </div>

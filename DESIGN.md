@@ -1,6 +1,6 @@
 # Design
 
-Reference: caladan.bio, chosen from Siteinspire's Science category (Dec 2026) at Domenico's request. We take its layout and pacing and keep Kaskaraa's own colours, typeface and words.
+Reference: caladan.bio, chosen from Siteinspire's Science category (Dec 2026). We take its layout and pacing and keep Kaskaraa's own colours, typeface and words.
 
 - **From the reference.** A pill-outlined nav bar. A centred hero in large light-weight type. A wide rounded photo under it. A short centred paragraph with two pill buttons. Three tinted rounded panels. A dark lower half holding the story, the team in four ruled columns and a tinted rounded "Get in touch" panel. A dark footer ending in the wordmark set very large.
 - **Colour.** Paper `#F7F6F2` ground and Ink `#17161A` text, from the brand doc. Hematoxylin `#4A2D7A` for figures, links and the footer wordmark. Two tints of it: `#E9E3F2` for panels, `#D6CBE8` for text on dark. The dark field is `#1B1426`. No gradients.

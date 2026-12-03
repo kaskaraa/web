@@ -1,4 +1,3 @@
-import LiveCount from "./live-count";
 
 // Histology vacancy rate reported by each ASCP Vacancy Survey of U.S. medical laboratories.
 const vacancy: [string, number][] = [
@@ -64,14 +63,8 @@ export default function Data() {
 
       <div className="grid gap-4 lg:col-span-2">
         <div className={`${card} flex flex-col`} data-reveal style={{ "--delay": "0.12s" } as React.CSSProperties}>
-          <h2 className="display text-6xl sm:text-7xl text-accent tabular-nums">
-            <span data-count="5800">5,800</span>
-          </h2>
-          <p className="mt-4 text-lg leading-snug">
-            people in the United States are told they have cancer every day. That&apos;s one
-            every 15 seconds.
-          </p>
-          <LiveCount />
+          <h2 className="display text-6xl sm:text-7xl text-accent">2.1M</h2>
+          <p className="mt-4 text-lg leading-snug">new cancer cases projected in the United States in 2026.</p>
           <p className={`${source} mt-auto pt-6`}>American Cancer Society, Cancer Statistics 2026</p>
         </div>
 

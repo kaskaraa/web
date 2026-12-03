@@ -11,58 +11,44 @@ const lead = "mx-auto max-w-[58ch] text-center text-xl leading-relaxed";
 export default function Home() {
   return (
     <>
-      <section className="wrap pt-12 pb-10 sm:pt-20 sm:pb-14 text-center">
-        <h1 className="hero-in display mx-auto max-w-[14ch] text-[3rem] sm:text-7xl lg:text-[5.75rem]">
-          Cancer diagnosis still starts by hand
+      <section id="top" className="wrap pt-12 pb-10 sm:pt-20 sm:pb-14 text-center">
+        <h1 className="hero-in display mx-auto max-w-[17ch] text-[2.75rem] sm:text-7xl lg:text-[5.25rem]">
+          Modernizing Histology Labs with Automation and AI
         </h1>
-        <p className="hero-in mx-auto mt-7 max-w-[50ch] text-xl sm:text-[1.375rem] leading-snug" style={{ "--delay": "0.15s" } as React.CSSProperties}>
-          Every biopsy has to become a glass slide before anyone can read it, and a person
-          still makes each one by hand. We&apos;re building the machine that does it.
-        </p>
       </section>
 
-      <div className="hero-in wrap" style={{ "--delay": "0.3s" } as React.CSSProperties}>
+      <div className="hero-in wrap" style={{ "--delay": "0.2s" } as React.CSSProperties}>
         <SlideArt />
       </div>
 
-      <p className="hero-in wrap mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-center text-base text-ink-2" style={{ "--delay": "0.45s" } as React.CSSProperties}>
+      <p className="hero-in wrap mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-center text-base text-ink-2" style={{ "--delay": "0.4s" } as React.CSSProperties}>
         <span>Montreal, founded 2025</span>
-        <span>District 3 Innovation Centre</span>
-        <span>Concordia University</span>
         <span>Research Institute of the McGill University Health Centre</span>
         <span>Profiled in La Presse</span>
       </p>
+      <div className="wrap mt-3 text-center">
+        <Draft>this line (Research Institute, La Presse) is on the list for the sync with Majed.</Draft>
+      </div>
 
-      <section id="problem" className="wrap py-16 sm:py-24 scroll-mt-24">
-        <div className={`${lead} space-y-5`} data-reveal>
-          <p>
-            Pathologists now read slides on a screen, and AI helps them do it. But the lab that
-            makes those slides can&apos;t fill one job in five, and a bad slide means a bad
-            read, for the pathologist and for the AI.
-          </p>
-        </div>
-        <p className="mt-9 flex flex-wrap justify-center gap-3">
-          <a href="#work" className="pill hover:bg-ink hover:text-paper">What we&apos;re building</a>
-          <a href="#contact" className="pill border-ink bg-ink text-paper hover:bg-accent hover:border-accent">Get in touch</a>
+      <section id="journey" className="wrap py-16 sm:py-24 scroll-mt-24">
+        <h2 className="display text-center text-4xl sm:text-6xl" data-reveal>From patient to diagnosis</h2>
+        <p className={`${lead} mt-8`} data-reveal>
+          Nearly every cancer diagnosis passes through a histology lab. Before a pathologist can
+          make a diagnosis, each tissue sample moves through a chain of stages, carried out by
+          skilled medical technologists.
         </p>
-
-        <div className="mt-20 sm:mt-28">
-          <Data />
-        </div>
-      </section>
-
-      <section className="wrap pb-16 sm:pb-24">
-        <h2 className="display mx-auto max-w-[22ch] text-center text-4xl sm:text-6xl" data-reveal>
-          Every step to a diagnosis has been automated. Except one.
-        </h2>
         <div className="mt-14 sm:mt-20">
           <Workflow />
         </div>
       </section>
 
-      <section id="work" className="wrap pb-20 sm:pb-32 scroll-mt-24">
+      <section id="problem" className="wrap pb-16 sm:pb-24 scroll-mt-24">
+        <Data />
+      </section>
+
+      <section id="approach" className="wrap pb-16 sm:pb-24 scroll-mt-24">
         <div className="rounded-3xl bg-tint px-6 py-14 sm:px-14 sm:py-20 text-center" data-reveal>
-          <h2 className="display mx-auto max-w-[18ch] text-4xl sm:text-6xl">We&apos;re building the machine for that one</h2>
+          <h2 className="display mx-auto max-w-[18ch] text-4xl sm:text-6xl">We&apos;re building the machine for that step</h2>
           <p className={`${lead} mt-8`}>
             It makes the slide, then checks its own work with a camera before the slide moves on.
             Nearly every pathology lab does this step by hand today, for every biopsy.
@@ -70,47 +56,61 @@ export default function Home() {
           <p className={`${lead} mt-5`}>
             The first one is being built now. Ask, and we&apos;ll walk you through it.
           </p>
+          <div className="mt-6">
+            <Draft>Majed proposes a different heading and paragraph here. On the list for the sync.</Draft>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" className="wrap pb-20 sm:pb-32 scroll-mt-24">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <h2 className="display text-4xl sm:text-5xl lg:col-span-5" data-reveal>
+            Digital pathology raised the bar for every slide.
+          </h2>
+          <div className="lg:col-span-7 max-w-[62ch] space-y-5 text-xl leading-relaxed" data-reveal>
+            <p>
+              As labs move to whole-slide imaging and AI-assisted review, the slide is no longer
+              just something a pathologist looks at. It is the input every scanner and algorithm
+              depends on. Variation that a trained eye could work around becomes rescans, failed
+              analyses and delays. Labs are investing heavily downstream, but the slide itself
+              is still made by hand.
+            </p>
+            <p>
+              The workforce gap, rising case volume and the shift to digital all meet at the
+              same step, and they make it the next part of the lab to automate.
+            </p>
+          </div>
         </div>
       </section>
 
       <section className="on-deep bg-deep text-tint-2 pt-20 sm:pt-28">
-        <div id="story" className="wrap scroll-mt-24 grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-center" data-reveal>
-          <div>
-            <h2 className="display text-4xl sm:text-6xl text-tint">Our story</h2>
-            <div className="mt-8 max-w-[52ch] space-y-5 text-xl leading-relaxed">
-              <p>
-                Kaskaraa Instruments was incorporated in Montreal in 2025. We work out of the
-                District 3 Innovation Centre at Concordia University.
-              </p>
-              <p>
-                There are four of us: three engineers, and one person who ran pathology labs
-                for ten years.
-              </p>
-              <p>
-                We work with the Research Institute of the McGill University Health Centre,
-                where our clinical advisor is the pathologist Dr. Pierre-Olivier Fiset.
-              </p>
-              <Draft>Dr. Fiset and the Research Institute should agree to be named before this goes live.</Draft>
-              <p>
-                We also work with{" "}
-                <a href="https://linktr.ee/thinkscioutreach" target="_blank" rel="noopener noreferrer" className="text-tint underline decoration-tint-2/50 hover:decoration-tint">
-                  ThinkSci Outreach
-                </a>{" "}
-                on STEM programs in Montreal and Ottawa.
-              </p>
+        <div id="team" className="wrap scroll-mt-24">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-center" data-reveal>
+            <div>
+              <h2 className="display text-4xl sm:text-6xl text-tint">Engineers and a lab insider, building together.</h2>
+              <div className="mt-8 max-w-[52ch] space-y-5 text-xl leading-relaxed">
+                <p>
+                  Kaskaraa brings together three engineers and a pathology lab operator. Between
+                  us we cover the hardware, the software and the bench where it all has to work.
+                </p>
+                <p>
+                  We work with the Research Institute of the McGill University Health Centre,
+                  where our clinical advisor is the pathologist Dr. Pierre-Olivier Fiset.
+                </p>
+                <Draft>naming Dr. Fiset and the Research Institute is on the list for the sync with Majed.</Draft>
+              </div>
             </div>
+            <Image
+              src="/images/team-lab.jpg"
+              alt="The four Kaskaraa founders standing in a histology laboratory"
+              width={1500}
+              height={2000}
+              className="w-full aspect-[4/3] object-cover object-[center_38%] rounded-3xl"
+              sizes="(min-width: 1024px) 36rem, 100vw"
+            />
           </div>
-          <Image
-            src="/images/team-lab.jpg"
-            alt="The four Kaskaraa founders standing in a histology laboratory"
-            width={1500}
-            height={2000}
-            className="w-full aspect-[4/3] object-cover object-[center_38%] rounded-3xl"
-            sizes="(min-width: 1024px) 36rem, 100vw"
-          />
-        </div>
 
-        <div id="team" className="wrap mt-20 sm:mt-28 scroll-mt-24">
+          <div className="mt-20 sm:mt-28" />
           <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m) => (
               <li key={m.name} data-reveal style={{ "--delay": `${team.indexOf(m) * 0.1}s` } as React.CSSProperties}>
@@ -138,7 +138,7 @@ export default function Home() {
               </a>
             </p>
             <div className="mt-6">
-              <Draft>the pre-seed line is carried over from the current site.</Draft>
+              <Draft>Majed&apos;s version drops the pre-seed line. On the list for the sync.</Draft>
             </div>
           </div>
         </div>
