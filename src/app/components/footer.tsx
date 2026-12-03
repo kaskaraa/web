@@ -1,15 +1,34 @@
 import Link from "next/link";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../site";
 
 export default function Footer() {
   return (
-    <footer className="w-full max-w-5xl mx-auto px-6 py-10 mt-16 border-t border-rule text-sm text-ink-2 flex flex-col sm:flex-row gap-3 sm:justify-between">
-      <p>Kaskaraa Instruments Inc. · Montreal, Quebec</p>
-      <p className="flex gap-5">
-        <a href="https://www.linkedin.com/company/106752688" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-          LinkedIn
-        </a>
-        <Link href="/contact" className="hover:text-accent">Contact</Link>
-        <span>&copy; {new Date().getFullYear()}</span>
+    <footer className="on-deep bg-deep text-tint-2 overflow-hidden">
+      <div className="wrap">
+        <div className="border-t border-tint-2/30 pt-10 pb-14 grid gap-8 grid-cols-2 md:grid-cols-4 text-lg leading-snug">
+          <p className="text-tint">
+            Kaskaraa Instruments
+            <br />
+            <span className="text-tint-2">Automation for the histology lab</span>
+          </p>
+          <p className="flex flex-col gap-1.5">
+            <Link href="/#story" className="hover:text-paper">Story</Link>
+            <Link href="/team" className="hover:text-paper">Team</Link>
+            <Link href="/about" className="hover:text-paper">About</Link>
+          </p>
+          <p className="flex flex-col gap-1.5">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-paper">LinkedIn</a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-paper">Email</a>
+          </p>
+          <p>
+            Montreal, Quebec
+            <br />
+            &copy; {new Date().getFullYear()} Kaskaraa Instruments Inc.
+          </p>
+        </div>
+      </div>
+      <p aria-hidden="true" className="select-none text-center font-semibold lowercase leading-[0.72] tracking-[-0.04em] text-accent text-[23vw] -mb-[2vw]">
+        kaskaraa
       </p>
     </footer>
   );

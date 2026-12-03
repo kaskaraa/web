@@ -1,0 +1,82 @@
+// One place for site-wide facts. Items marked "confirm" are placeholders.
+export const SITE_URL = "https://kaskaraa.com";
+export const COMPANY = "Kaskaraa Instruments";
+export const TAGLINE = "Modernizing histology labs with automation and AI.";
+export const SUMMARY =
+  "Every biopsy has to become a glass slide before anyone can read it, and a person still makes each one by hand. Kaskaraa Instruments is building the machine that does it.";
+export const DESCRIPTION =
+  "Kaskaraa Instruments is a Montreal company, founded in 2025, building laboratory instruments that automate manual slide preparation in histology and pathology labs.";
+
+export const CONTACT_EMAIL = "info@kaskaraa.com"; // alias to the four founders
+export const LINKEDIN_URL = "https://www.linkedin.com/company/106752688";
+
+// Draft markers and empty slots show while developing and are left out of the production build.
+export const SHOW_DRAFT_MARKS = process.env.NODE_ENV !== "production";
+
+export const team = [
+  {
+    name: "Nathan Aruna",
+    role: "Co-founder. Research and development.",
+    jobTitle: "Co-founder, Research and Development",
+    image: "/images/team/Nathan.png",
+    bio: "Nathan co-founded Kaskaraa and leads research and development. He is an electrical engineering student and has presented his robotics research at international conferences.",
+  },
+  {
+    name: "Domenico Valentino",
+    role: "Co-founder. Software and electrical.",
+    jobTitle: "Co-founder, Software and Electrical",
+    image: "/images/team/Domenico.png",
+    bio: "Domenico leads software and electrical: the interface, the controls and the imaging. He studies computer engineering at McGill University. Before Kaskaraa he led the programmers on FIRST Robotics teams 3990 and 9406 and wrote most of the software and firmware for OverCue, a set of tools for DJ hardware.",
+  },
+  {
+    name: "Raphael Ethier",
+    role: "Co-founder. Hardware.",
+    jobTitle: "Co-founder, Hardware",
+    image: "/images/team/Raphael.png",
+    bio: "Raphael leads hardware and mechanical design. He is an aerospace engineering student who came up through competitive robotics, where he now mentors younger teams.",
+  },
+  {
+    name: "Majed Munazzit",
+    role: "Co-founder. Business and clinical development.",
+    jobTitle: "Co-founder, Business and Clinical Development",
+    image: "/images/team/Majed.png",
+    bio: "Majed spent ten years in pathology laboratory operations, moving from medical technologist to lab manager to digital pathology project lead, and has run digital pathology and AI imaging deployments at hospitals across North America. He keeps the instrument pointed at what labs need and what regulators will accept.",
+  },
+];
+
+// Plain questions and answers. Shown on the page and published as structured data,
+// so search engines and AI assistants can quote them. Facts only.
+export const faq: { q: string; a: string }[] = [
+  {
+    q: "What does Kaskaraa Instruments do?",
+    a: "We build laboratory instruments for histology and pathology labs. Our first instrument makes the slide that is still made by hand today, and checks its own work with a camera before the slide moves on to the scanner and the pathologist.",
+  },
+  {
+    q: "What problem is Kaskaraa working on?",
+    a: "Almost every cancer diagnosis depends on a glass slide of tissue. Tissue processing, staining and scanning are automated, and pathologists now read slides digitally with AI assistance, but the slide itself is still prepared by hand. About 5,800 people are diagnosed with cancer every day in the United States (American Cancer Society, 2026), while one in five histology lab positions is vacant, up from 5.6% in the 2016-17 survey to 20.5% in 2024 (ASCP Vacancy Surveys). Backlogs grow and patients wait longer.",
+  },
+  {
+    q: "Where is Kaskaraa Instruments based?",
+    a: "Montreal, Quebec, Canada. The company was incorporated in 2025 and is part of the District 3 Innovation Centre at Concordia University.",
+  },
+  {
+    q: "Who founded Kaskaraa Instruments?",
+    a: "Nathan Aruna (research and development), Domenico Valentino (software and electrical), Raphael Ethier (hardware) and Majed Munazzit (business and clinical development). Majed spent ten years in pathology laboratory operations. The company works with the Research Institute of the McGill University Health Centre, where its clinical advisor is the pathologist Dr. Pierre-Olivier Fiset.",
+  },
+  {
+    q: "Is the instrument available to buy?",
+    a: "Not yet. The first one is being built now. If your lab wants to talk early, write to us.",
+  },
+  {
+    q: "Is Kaskaraa Instruments raising money?",
+    a: "Yes. We're raising a pre-seed round. Ask, and we'll send the deck.",
+  },
+  {
+    q: "What does the name Kaskaraa mean?",
+    a: "It comes from the kaskara, a straight-bladed sword from Sudan and the central Sahel. We chose it because the work depends on precision.",
+  },
+  {
+    q: "How do I contact Kaskaraa Instruments?",
+    a: `Email ${CONTACT_EMAIL}. We reply within a few days.`,
+  },
+];

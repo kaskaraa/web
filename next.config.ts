@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const gone = ["/about", "/partnership", "/investment", "/comingsoon", "/applications/clinical", "/applications/research"];
+const gone = ["/partnership", "/investment", "/comingsoon", "/applications/clinical", "/applications/research"];
 
 const nextConfig: NextConfig = {
   async redirects() {
