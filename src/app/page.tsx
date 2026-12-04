@@ -4,6 +4,7 @@ import SlideArt from "./components/slide-art";
 import Data from "./components/data";
 import Image from "next/image";
 import Draft from "./components/draft";
+import Reg from "./components/reg";
 import { CONTACT_EMAIL, team } from "./site";
 
 const lead = "mx-auto max-w-[58ch] text-center text-xl leading-relaxed";
@@ -19,6 +20,10 @@ export default function Home() {
 
       <div className="hero-in wrap" style={{ "--delay": "0.2s" } as React.CSSProperties}>
         <SlideArt />
+        <p className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 px-1 font-mono text-[0.6875rem] tracking-[0.1em] text-ink-2">
+          <span>FIG. 1 &nbsp;PARAFFIN BLOCK, H&amp;E, 4 &micro;m SECTIONS. DRAWN IN CODE.</span>
+          <span className="tabular-nums">MONTR&Eacute;AL &nbsp;45.50&deg; N &nbsp;73.57&deg; W</span>
+        </p>
       </div>
 
       <p className="hero-in wrap mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-center text-base text-ink-2" style={{ "--delay": "0.4s" } as React.CSSProperties}>
@@ -28,6 +33,10 @@ export default function Home() {
       </p>
       <div className="wrap mt-3 text-center">
         <Draft>this line (Research Institute, La Presse) is on the list for the sync with Majed.</Draft>
+      </div>
+
+      <div className="mt-14 sm:mt-20">
+        <Reg label="01 Journey" />
       </div>
 
       <section id="journey" className="wrap py-16 sm:py-24 scroll-mt-24">
@@ -42,9 +51,17 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="pb-16 sm:pb-24">
+        <Reg label="02 Problem" />
+      </div>
+
       <section id="problem" className="wrap pb-16 sm:pb-24 scroll-mt-24">
         <Data />
       </section>
+
+      <div className="pb-16 sm:pb-24">
+        <Reg label="03 Approach" />
+      </div>
 
       <section id="approach" className="wrap pb-16 sm:pb-24 scroll-mt-24">
         <div className="rounded-3xl bg-tint px-6 py-14 sm:px-14 sm:py-20 text-center" data-reveal>
@@ -62,9 +79,13 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="pb-16 sm:pb-24">
+        <Reg label="04 Why now" />
+      </div>
+
       <section id="why" className="wrap pb-20 sm:pb-32 scroll-mt-24">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <h2 className="display text-4xl sm:text-5xl lg:col-span-5" data-reveal>
+          <h2 className="display text-4xl sm:text-5xl lg:col-span-5" data-reveal data-parallax="0.05">
             Digital pathology raised the bar for every slide.
           </h2>
           <div className="lg:col-span-7 max-w-[62ch] space-y-5 text-xl leading-relaxed" data-reveal>
@@ -83,7 +104,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="on-deep bg-deep text-tint-2 pt-20 sm:pt-28">
+      <section className="on-deep bg-deep text-tint-2 pt-14 sm:pt-20">
+        <div className="pb-14 sm:pb-20">
+          <Reg label="05 Team" dark />
+        </div>
         <div id="team" className="wrap scroll-mt-24">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-center" data-reveal>
             <div>

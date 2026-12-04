@@ -238,3 +238,94 @@ a {
 .js-motion .is-in .vbar-label {
   opacity: 1;
 }
+
+/* Registration rules draw across from the left as they scroll in. */
+.js-motion .reg {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.js-motion .reg.is-in {
+  clip-path: inset(-12px -12px -12px -12px);
+}
+
+/* Headlines arrive line by line from behind a mask. Words are wrapped by the motion script;
+   each carries the index of its line. */
+.ln {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.ln-i {
+  display: inline-block;
+}
+
+.js-motion .ln-i {
+  transform: translateY(108%);
+  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--l, 0) * 0.09s + var(--lines-delay, 0s));
+}
+
+.js-motion .lines-in .ln-i {
+  transform: none;
+}
+
+/* Hairlines at the edges of the page column on wide screens, behind everything. */
+.frame-lines {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.frame-lines > div {
+  height: 100%;
+  border-inline: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent);
+}
+
+/* Interactive charts. */
+.gauge {
+  background-image:
+    linear-gradient(to top, var(--tick) 0 1px, transparent 1px),
+    linear-gradient(to top, var(--tick) 0 1px, transparent 1px);
+  background-repeat: repeat-y, repeat-y;
+  background-position: right bottom, right bottom;
+}
+
+.scrub-line {
+  transition: left 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
+}
+
+.stage-frame {
+  transition:
+    left 0.6s cubic-bezier(0.34, 1.45, 0.64, 1),
+    top 0.6s cubic-bezier(0.34, 1.45, 0.64, 1),
+    width 0.6s cubic-bezier(0.34, 1.45, 0.64, 1),
+    height 0.6s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.panel-in {
+  animation: panel-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrub-line,
+  .stage-frame {
+    transition: none;
+  }
+  .panel-in {
+    animation: none;
+  }
+}

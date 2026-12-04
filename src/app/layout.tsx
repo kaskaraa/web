@@ -96,6 +96,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-CA">
       <body className="min-h-screen flex flex-col">
+        <div aria-hidden="true" className="frame-lines hidden lg:block">
+          <div className="mx-auto max-w-[77rem]" />
+        </div>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2"
