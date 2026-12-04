@@ -40,16 +40,10 @@ export default function Home() {
             <SlideArt />
           </div>
           <p className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 px-1 font-mono text-[0.6875rem] tracking-[0.1em] text-ink-2">
-            <span>FIG. 1 &nbsp;H&amp;E TISSUE SECTION ON A GLASS SLIDE, 4 &micro;m. DRAWN IN CODE.</span>
+            <span>FIG. 1 &nbsp;H&amp;E TISSUE SECTION ON A GLASS SLIDE, 4 &micro;m.</span>
             <span className="tabular-nums">MONTR&Eacute;AL &nbsp;45.50&deg; N &nbsp;73.57&deg; W</span>
           </p>
         </div>
-
-        <p className="hero-in relative wrap mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-center text-base text-ink-2" style={{ "--delay": "0.4s" } as React.CSSProperties}>
-          <span>Montreal, founded 2025</span>
-          <span>District 3 Accelerator Program</span>
-          <span>Collaborating with Concordia University</span>
-        </p>
       </div>
 
       <div data-tone={TONE.nuclear}>
