@@ -1,145 +1,145 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { Mag, Readout, ScaleBar, Specimen } from "./specimen-scene";
+import { useEffect, useRef } from "react";
 
-// The hero: a paraffin block with stained tissue, and a ribbon of 4 µm sections coming off
-// its face as the page scrolls. An illustration made in code, not a photograph or a render of
-// any machine. Without JavaScript or WebGL a flat drawing of the block stands in.
+// A drawing of a stained tissue section on a glass slide, built from dots.
+// It is an illustration made in code, not a photograph or a scan.
 
-const MAGS: Mag[] = [1, 10, 40];
-const fmt = new Intl.NumberFormat("en-CA");
-const um = (n: number) => `${n < 0 ? "−" : n > 0 ? "+" : " "}${fmt.format(Math.abs(n))}`;
-
-function Cross({ className }: { className: string }) {
-  return (
-    <span aria-hidden="true" className={`pointer-events-none absolute h-3.5 w-3.5 ${className}`}>
-      <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-ink/45" />
-      <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-ink/45" />
-    </span>
-  );
+function rng(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
-function Fallback() {
-  // The block seen from above and in front: cassette, wax, and the tissue on the cut face.
-  return (
-    <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet" className="h-full w-full" aria-hidden="true">
-      <polygon points="150,190 470,190 520,250 100,250" fill="#d6cbe8" />
-      <polygon points="100,250 520,250 520,262 100,262" fill="#c3b6db" />
-      <polygon points="190,92 430,92 480,190 140,190" fill="#f7f6f2" stroke="#d8d5cc" />
-      <polygon points="140,190 480,190 480,214 140,214" fill="#ece7ef" />
-      <ellipse cx="310" cy="141" rx="118" ry="34" fill="#c984aa" fillOpacity="0.45" />
-      <ellipse cx="300" cy="138" rx="74" ry="20" fill="#4a2d7a" fillOpacity="0.3" />
-      <polygon points="455,120 560,104 790,112 800,150 572,146 470,172" fill="#f7f6f2" fillOpacity="0.8" stroke="#d8d5cc" />
-      <ellipse cx="530" cy="138" rx="44" ry="15" fill="#c984aa" fillOpacity="0.4" />
-      <ellipse cx="690" cy="130" rx="62" ry="14" fill="#c984aa" fillOpacity="0.4" />
-      <ellipse cx="686" cy="129" rx="34" ry="8" fill="#4a2d7a" fillOpacity="0.25" />
-    </svg>
-  );
+type Dot = { x: number; y: number; r: number; c: string; a: number };
+
+function build(w: number, h: number): Dot[] {
+  const rand = rng(20261202);
+  const cx = w * 0.5;
+  const cy = h * 0.5;
+  const rx = w * 0.4;
+  const ry = h * 0.36;
+
+  // An irregular outline: a few harmonics around an ellipse.
+  const harm = [2, 3, 5, 7, 11].map((k) => ({ k, amp: (rand() * 0.16) / Math.sqrt(k), ph: rand() * Math.PI * 2 }));
+  const edge = (ang: number) => 1 + harm.reduce((s, m) => s + m.amp * Math.sin(m.k * ang + m.ph), 0);
+
+  // Open spaces in the tissue, each ringed by denser cells.
+  const lumens = Array.from({ length: 26 }, () => {
+    const ang = rand() * Math.PI * 2;
+    const d = Math.sqrt(rand()) * 0.82;
+    return { x: cx + Math.cos(ang) * rx * d, y: cy + Math.sin(ang) * ry * d, r: h * (0.025 + rand() * 0.07) };
+  });
+
+  const dots: Dot[] = [];
+  const count = Math.round(Math.min(15000, (w * h) / 26));
+  let guard = 0;
+  while (dots.length < count && guard++ < count * 8) {
+    const x = cx + (rand() * 2 - 1) * rx * 1.25;
+    const y = cy + (rand() * 2 - 1) * ry * 1.25;
+    const dx = (x - cx) / rx;
+    const dy = (y - cy) / ry;
+    const dist = Math.hypot(dx, dy);
+    const lim = edge(Math.atan2(dy, dx));
+    if (dist > lim) continue;
+
+    let near = Infinity;
+    for (const l of lumens) {
+      const q = Math.hypot(x - l.x, y - l.y) / l.r;
+      if (q < near) near = q;
+    }
+    if (near < 1) continue; // inside an open space
+    const ring = near < 1.45; // the dense band around it
+    const rim = dist > lim * 0.93;
+    if (!ring && !rim && rand() < 0.42) continue;
+
+    const nucleus = ring || rim ? rand() < 0.8 : rand() < 0.34;
+    dots.push(
+      nucleus
+        ? { x, y, r: 0.7 + rand() * 1.15, c: "74,45,122", a: 0.5 + rand() * 0.5 }
+        : { x, y, r: 1.3 + rand() * 2.4, c: "201,132,170", a: 0.1 + rand() * 0.2 },
+    );
+  }
+  // Laid down from left to right, the way the drawing appears.
+  dots.sort((p, q) => p.x - q.x);
+  return dots;
 }
 
 export default function SlideArt() {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const specimen = useRef<Specimen | null>(null);
-  const [ready, setReady] = useState(false);
-  const [mag, setMag] = useState<Mag>(1);
-  const [readout, setReadout] = useState<Readout>(null);
-  const [scale, setScale] = useState<ScaleBar | null>(null);
+  const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const stage = stageRef.current;
-    const frame = frameRef.current;
-    if (!canvas || !stage || !frame) return;
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const small = window.matchMedia("(max-width: 640px)").matches;
-    let disposed = false;
-    let s: Specimen | null = null;
-    let io: IntersectionObserver | null = null;
-    let ro: ResizeObserver | null = null;
+    let raf = 0;
+    let lastW = 0;
 
-    const progress = () => {
-      const r = frame.getBoundingClientRect();
-      const span = r.top + window.scrollY + r.height * 0.9;
-      return 0.3 + 0.7 * Math.max(0, Math.min(1, window.scrollY / span));
-    };
-    const onScroll = () => s?.setProgress(progress());
+    const run = (animate: boolean) => {
+      cancelAnimationFrame(raf);
+      const box = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(box.width * dpr);
+      canvas.height = Math.round(box.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, box.width, box.height);
+      const dots = build(box.width, box.height);
 
-    const onMove = (e: PointerEvent) => {
-      const r = stage.getBoundingClientRect();
-      const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-      s?.setPointer(nx, ny, Math.abs(nx) <= 1 && Math.abs(ny) <= 1);
-    };
-    const onLeave = () => s?.setPointer(0, 0, false);
-
-    import("./specimen-scene")
-      .then(({ createSpecimen }) => {
-        if (disposed) return;
-        try {
-          s = createSpecimen(canvas, { still, small, onPointer: setReadout, onScale: setScale });
-        } catch {
-          return; // no WebGL: the drawing stays
+      const draw = (from: number, to: number) => {
+        for (let i = from; i < to; i++) {
+          const d = dots[i];
+          ctx.fillStyle = `rgba(${d.c},${d.a})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
         }
-        specimen.current = s;
-        setReady(true);
-        s.setProgress(progress());
-        io = new IntersectionObserver(([e]) => (e.isIntersecting ? s?.start() : s?.stop()));
-        io.observe(frame);
-        ro = new ResizeObserver(() => s?.resize());
-        ro.observe(stage);
-        window.addEventListener("scroll", onScroll, { passive: true });
-        stage.addEventListener("pointermove", onMove);
-        stage.addEventListener("pointerdown", onMove);
-        stage.addEventListener("pointerleave", onLeave);
-        stage.addEventListener("pointercancel", onLeave);
-      })
-      .catch(() => {});
+      };
 
+      if (!animate) {
+        draw(0, dots.length);
+        return;
+      }
+      const start = performance.now();
+      const length = 2400;
+      let done = 0;
+      const tick = (now: number) => {
+        const t = Math.max(0, Math.min(1, (now - start) / length));
+        const eased = 1 - Math.pow(1 - t, 3);
+        const upto = Math.round(eased * dots.length);
+        draw(done, upto);
+        done = upto;
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+
+    run(!still);
+    lastW = canvas.getBoundingClientRect().width;
+    const ro = new ResizeObserver(() => {
+      const w = canvas.getBoundingClientRect().width;
+      if (Math.abs(w - lastW) < 2) return;
+      lastW = w;
+      run(false);
+    });
+    ro.observe(canvas);
     return () => {
-      disposed = true;
-      io?.disconnect();
-      ro?.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      stage.removeEventListener("pointermove", onMove);
-      stage.removeEventListener("pointerdown", onMove);
-      stage.removeEventListener("pointerleave", onLeave);
-      stage.removeEventListener("pointercancel", onLeave);
-      s?.dispose();
-      specimen.current = null;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
     };
   }, []);
 
-  const choose = (m: Mag) => {
-    setMag(m);
-    specimen.current?.setMag(m);
-  };
-
-  const toggle = (
-    <div role="group" aria-label="Magnification" className="flex gap-1">
-      {MAGS.map((m) => (
-        <button
-          key={m}
-          type="button"
-          aria-pressed={mag === m}
-          disabled={!ready}
-          onClick={() => choose(m)}
-          className={`min-h-8 min-w-10 rounded-full border px-2 tabular-nums transition-colors disabled:opacity-40 ${
-            mag === m ? "border-accent bg-accent text-paper" : "border-ink/30 hover:border-accent hover:text-accent"
-          }`}
-        >
-          {m}&times;
-        </button>
-      ))}
-    </div>
-  );
-
   return (
     <div
-      ref={frameRef}
-      className="relative flex aspect-[4/3] sm:aspect-[3/1] overflow-hidden rounded-[1.75rem] border border-ink/25 bg-white/60 shadow-[0_30px_60px_-30px_rgba(74,45,122,0.35)]"
+      role="img"
+      aria-label="Illustration of a stained tissue section on a glass microscope slide"
+      className="flex aspect-[4/3] sm:aspect-[3/1] overflow-hidden rounded-[1.75rem] border border-ink/25 bg-white/60 shadow-[0_30px_60px_-30px_rgba(74,45,122,0.35)]"
     >
       <div className="hidden sm:flex w-[17%] shrink-0 flex-col justify-between border-r border-ink/15 bg-tint/70 p-4 lg:p-6 font-mono text-[0.6875rem] lg:text-xs leading-relaxed text-ink-2">
         <span>
@@ -147,54 +147,13 @@ export default function SlideArt() {
           <br />
           INSTRUMENTS
         </span>
-        <span className="flex flex-col gap-2">
-          <span>MAGNIFICATION</span>
-          {toggle}
-        </span>
         <span>
           H&amp;E
           <br />
-          4 &micro;m SECTIONS
+          4 &micro;m
         </span>
       </div>
-
-      <div
-        ref={stageRef}
-        role="img"
-        aria-label="Illustration of a paraffin wax block holding a stained tissue sample, with a ribbon of thin sections coming off its cut face"
-        className="relative min-w-0 flex-1 touch-pan-y cursor-crosshair"
-      >
-        <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`}>
-          <Fallback />
-        </div>
-        <canvas ref={canvasRef} className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`} />
-
-        <Cross className="left-4 top-4" />
-        <Cross className="right-4 top-4" />
-        <Cross className="left-4 bottom-4" />
-        <Cross className="right-4 bottom-4" />
-
-        <div aria-hidden="true" className={`pointer-events-none absolute right-8 bottom-8 ${ready ? "flex" : "hidden"} flex-col items-end gap-2 rounded-lg bg-paper/90 px-2.5 py-2 font-mono text-[0.6875rem] lg:text-xs text-ink-2 tabular-nums`}>
-          {ready && (
-            <span className="hidden sm:grid grid-cols-[auto_4.5rem_auto_auto_4.5rem_auto] gap-x-1.5 text-right">
-              <span>X</span>
-              <span>{readout ? um(readout.x) : "\u2014"}</span>
-              <span>µm</span>
-              <span className="pl-3">Y</span>
-              <span>{readout ? um(readout.y) : "\u2014"}</span>
-              <span>µm</span>
-            </span>
-          )}
-          {ready && scale && (
-            <span className="flex flex-col items-end gap-1">
-              <span>{scale.label}</span>
-              <span className="block h-1.5 border-x border-b border-ink/60" style={{ width: `${scale.px}px` }} />
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="sm:hidden absolute left-8 bottom-8 font-mono text-[0.6875rem] text-ink-2">{toggle}</div>
+      <canvas ref={ref} className="h-full w-full min-w-0 flex-1" />
     </div>
   );
 }

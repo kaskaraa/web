@@ -21,7 +21,7 @@ export default function Home() {
       <div className="hero-in wrap" style={{ "--delay": "0.2s" } as React.CSSProperties}>
         <SlideArt />
         <p className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 px-1 font-mono text-[0.6875rem] tracking-[0.1em] text-ink-2">
-          <span>FIG. 1 &nbsp;PARAFFIN BLOCK, H&amp;E, 4 &micro;m SECTIONS. DRAWN IN CODE.</span>
+          <span>FIG. 1 &nbsp;H&amp;E TISSUE SECTION ON A GLASS SLIDE, 4 &micro;m. DRAWN IN CODE.</span>
           <span className="tabular-nums">MONTR&Eacute;AL &nbsp;45.50&deg; N &nbsp;73.57&deg; W</span>
         </p>
       </div>
