@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 // The stages a tissue sample passes through in the histology lab. Ours is highlighted and
 // selected at first, so the comparison shows without JavaScript too.
@@ -20,35 +20,10 @@ const compare: { row: string; today: string; ours: string }[] = [
   { row: "Where it stands", today: "How nearly every lab works today", ours: "The first machine is being built in Montreal" },
 ];
 
-const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
-
 export default function Workflow() {
   const [pinned, setPinned] = useState(OURS);
   const [hover, setHover] = useState<number | null>(null);
   const active = hover ?? pinned;
-  const list = useRef<HTMLOListElement>(null);
-  const items = useRef<(HTMLButtonElement | null)[]>([]);
-  const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-
-  const measure = useCallback(() => {
-    const el = items.current[active];
-    const root = list.current;
-    if (!el || !root) return;
-    const a = el.getBoundingClientRect();
-    const b = root.getBoundingClientRect();
-    setBox({ x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height });
-  }, [active]);
-
-  useIso(() => {
-    measure();
-  }, [measure]);
-
-  useEffect(() => {
-    const ro = new ResizeObserver(measure);
-    if (list.current) ro.observe(list.current);
-    return () => ro.disconnect();
-  }, [measure]);
-
   const stage = stages[active];
 
   return (
@@ -60,25 +35,10 @@ export default function Workflow() {
       </figcaption>
       <div className="relative">
         <div aria-hidden="true" className="flow-line hidden md:block absolute left-[10%] right-[10%] top-[1.6875rem] h-px bg-ink/50" />
-        <ol ref={list} className="relative grid gap-2 md:grid-cols-5 md:gap-0" onMouseLeave={() => setHover(null)}>
-          {box && (
-            <span
-              aria-hidden="true"
-              className="stage-frame pointer-events-none absolute rounded-2xl border border-accent/60 bg-tint/50"
-              style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
-            >
-              <span className="absolute -left-px -top-px h-2.5 w-2.5 border-l border-t border-accent" />
-              <span className="absolute -right-px -top-px h-2.5 w-2.5 border-r border-t border-accent" />
-              <span className="absolute -bottom-px -left-px h-2.5 w-2.5 border-b border-l border-accent" />
-              <span className="absolute -bottom-px -right-px h-2.5 w-2.5 border-b border-r border-accent" />
-            </span>
-          )}
+        <ol className="relative grid gap-2 md:grid-cols-5 md:gap-0" onMouseLeave={() => setHover(null)}>
           {stages.map((s, i) => (
             <li key={s.name} className="flow-step relative" style={{ "--i": i } as React.CSSProperties}>
               <button
-                ref={(el) => {
-                  items.current[i] = el;
-                }}
                 type="button"
                 aria-pressed={pinned === i}
                 aria-controls="stage-detail"
@@ -88,8 +48,18 @@ export default function Workflow() {
                 onClick={() => setPinned(i)}
                 className="flex w-full items-center gap-4 rounded-2xl px-3 py-4 text-left md:flex-col md:gap-5 md:text-center"
               >
-                <span className={`block h-6 w-6 shrink-0 rounded-full border-2 ${s.ours ? "flow-pulse border-accent bg-paper" : "border-ink bg-ink"}`} />
-                <span className={`text-xl leading-snug md:px-2 ${s.ours ? "font-semibold text-accent" : ""}`}>{s.name}</span>
+                <span
+                  className={`block h-6 w-6 shrink-0 rounded-full border-2 transition-colors duration-300 ${
+                    s.ours ? "flow-pulse border-accent bg-paper" : i === active ? "border-accent bg-accent" : "border-ink bg-ink"
+                  }`}
+                />
+                <span
+                  className={`text-xl leading-snug underline-offset-[0.35em] decoration-1 transition-colors duration-300 md:px-2 ${
+                    s.ours ? "font-semibold text-accent" : i === active ? "text-accent" : ""
+                  } ${i === active ? "underline" : ""}`}
+                >
+                  {s.name}
+                </span>
               </button>
             </li>
           ))}
