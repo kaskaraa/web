@@ -17,7 +17,7 @@ ${SUMMARY}
 - Founded: 2025
 - Field: laboratory instruments and automation for histology and anatomical pathology
 - Stage: first instrument in development, not yet for sale
-- Affiliations: District 3 Innovation Centre at Concordia University; ThinkSci Outreach
+- Affiliations: District 3 Accelerator Program; collaboration with Concordia University; ThinkSci Outreach
 - Contact: ${CONTACT_EMAIL}
 - LinkedIn: ${LINKEDIN_URL}
 
@@ -31,9 +31,8 @@ ${faq.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 
 ## Pages
 
-- [Home](${SITE_URL}/): the problem, what we are building, our story, the team and contact
+- [Home](${SITE_URL}/): the problem, what we are building, the team, affiliations and contact
 - [About](${SITE_URL}/about): short answers to common questions
-- [Team](${SITE_URL}/team): the four founders
 - [Contact](${SITE_URL}/contact): how to reach us
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import JsonLd from "../components/jsonld";
-import Draft from "../components/draft";
 import Scale from "../components/scale";
 import { COMPANY, CONTACT_EMAIL, SITE_URL, faq } from "../site";
 
@@ -27,14 +26,14 @@ const faqData = {
 
 const around: { title: string; name: string; text: string }[] = [
   {
-    title: "Clinical research",
-    name: "Research Institute of the McGill University Health Centre",
-    text: "Dr. Pierre-Olivier Fiset, pathologist, is our clinical advisor.",
+    title: "Accelerator",
+    name: "District 3",
+    text: "We are part of the District 3 Accelerator Program in Montreal.",
   },
   {
-    title: "Home",
-    name: "District 3 Innovation Centre",
-    text: "The startup incubator at Concordia University in Montreal, where we build and test.",
+    title: "University",
+    name: "Concordia University",
+    text: "We collaborate with Concordia University on our first machine.",
   },
   {
     title: "Outreach",
@@ -65,7 +64,6 @@ export default function AboutPage() {
           <span>Incorporated in Montreal, 2025</span>
           <span>Four founders</span>
           <span>First machine being built</span>
-          <span>Raising a pre-seed round</span>
         </p>
       </section>
 
@@ -103,9 +101,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-8">
-            <Draft>Dr. Fiset and the Research Institute should agree to be named before launch.</Draft>
-          </div>
         </div>
       </section>
 
@@ -133,7 +128,7 @@ export default function AboutPage() {
         <div className="rounded-[2.5rem] bg-tint px-6 py-16 sm:py-24 text-center" data-reveal>
           <h2 className="display text-5xl sm:text-7xl">Get in touch</h2>
           <p className="mx-auto mt-6 max-w-[46ch] text-xl leading-relaxed">
-            We&apos;re raising a pre-seed round. Ask, and we&apos;ll send the deck.
+            Ask, and we&apos;ll walk you through it. If you work in a histology lab, we&apos;d like to hear from you too.
           </p>
           <p className="mt-9">
             <a href={`mailto:${CONTACT_EMAIL}`} className="pill border-ink bg-ink text-paper hover:bg-accent hover:border-accent !normal-case !tracking-normal !text-base">

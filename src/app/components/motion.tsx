@@ -40,9 +40,34 @@ function splitLines(el: HTMLElement) {
   }
 }
 
+// The page colour follows the section in the middle of the screen: data-tone="#e6e9f7".
+// It eases from one to the next, so colour flows down the page instead of sitting in bands.
+// This runs even with reduced motion; it is a colour change, not movement.
+function useTones(pathname: string) {
+  useEffect(() => {
+    const root = document.documentElement;
+    const els = [...document.querySelectorAll<HTMLElement>("[data-tone]")];
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) root.style.setProperty("--page-bg", (e.target as HTMLElement).dataset.tone!);
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => {
+      io.disconnect();
+      root.style.removeProperty("--page-bg");
+    };
+  }, [pathname]);
+}
+
 export default function Motion() {
   // Runs again on every page change, so sections on the new page are picked up too.
   const pathname = usePathname();
+  useTones(pathname);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = document.documentElement;
@@ -94,10 +119,22 @@ export default function Motion() {
     // Parallax: data-parallax="0.06" moves the element by that share of its distance from the
     // middle of the screen. Uses the `translate` property so it never fights a reveal transform.
     const drift = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
+    // Scroll progress for depth effects, as --p from 0 to 1:
+    //   data-progress="enter": 0 when the element's top is low in the screen, 1 once it has risen.
+    //   data-progress="pin":   through a tall wrapper whose inner part is sticky.
+    const tracked = [...document.querySelectorAll<HTMLElement>("[data-progress]")];
     let raf = 0;
     const place = () => {
       raf = 0;
-      const mid = window.innerHeight / 2;
+      const vh = window.innerHeight;
+      for (const el of tracked) {
+        const r = el.getBoundingClientRect();
+        let p: number;
+        if (el.dataset.progress === "pin") p = -r.top / Math.max(1, r.height - vh);
+        else p = (vh * 0.95 - r.top) / (vh * 0.55);
+        el.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(4));
+      }
+      const mid = vh / 2;
       for (const el of drift) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > window.innerHeight + 200) continue;
@@ -109,7 +146,7 @@ export default function Motion() {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(place);
     };
-    if (drift.length) {
+    if (drift.length || tracked.length) {
       place();
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
@@ -122,6 +159,7 @@ export default function Motion() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       drift.forEach((el) => (el.style.translate = ""));
+      tracked.forEach((el) => el.style.removeProperty("--p"));
       root.classList.remove("js-motion");
     };
   }, [pathname]);

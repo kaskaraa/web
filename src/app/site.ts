@@ -53,23 +53,19 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What problem is Kaskaraa working on?",
-    a: "Almost every cancer diagnosis depends on a glass slide of tissue. Tissue processing, staining and scanning are automated, and pathologists now read slides digitally with AI assistance, but the slide itself is still prepared by hand. About 5,800 people are diagnosed with cancer every day in the United States (American Cancer Society, 2026), while one in five histology lab positions is vacant, up from 5.6% in the 2016-17 survey to 20.5% in 2024 (ASCP Vacancy Surveys). Backlogs grow and patients wait longer.",
+    a: "Almost every cancer diagnosis depends on a glass slide of tissue. Tissue processing, staining and scanning are automated, and pathologists now read slides digitally with AI assistance, but the slide itself is still prepared by hand. About 2.1 million new cancer cases are projected in the United States in 2026 (American Cancer Society), while one in five histology lab positions is vacant, up from 5.6% in the 2016-17 survey to 20.5% in 2024 (ASCP Vacancy Surveys). Backlogs grow and patients wait longer.",
   },
   {
     q: "Where is Kaskaraa Instruments based?",
-    a: "Montreal, Quebec, Canada. The company was incorporated in 2025 and is part of the District 3 Innovation Centre at Concordia University.",
+    a: "Montreal, Quebec, Canada. The company was incorporated in 2025, is part of the District 3 Accelerator Program and collaborates with Concordia University.",
   },
   {
     q: "Who founded Kaskaraa Instruments?",
-    a: "Nathan Aruna (research and development), Domenico Valentino (software and electrical), Raphael Ethier (hardware) and Majed Munazzit (business and clinical development). Majed spent ten years in pathology laboratory operations. The company works with the Research Institute of the McGill University Health Centre, where its clinical advisor is the pathologist Dr. Pierre-Olivier Fiset.",
+    a: "Nathan Aruna (research and development), Domenico Valentino (software and electrical), Raphael Ethier (hardware) and Majed Munazzit (business and clinical development). Majed spent ten years in pathology laboratory operations.",
   },
   {
     q: "Is the instrument available to buy?",
     a: "Not yet. The first one is being built now. If your lab wants to talk early, write to us.",
-  },
-  {
-    q: "Is Kaskaraa Instruments raising money?",
-    a: "Yes. We're raising a pre-seed round. Ask, and we'll send the deck.",
   },
   {
     q: "What does the name Kaskaraa mean?",
@@ -79,4 +75,20 @@ export const faq: { q: string; a: string }[] = [
     q: "How do I contact Kaskaraa Instruments?",
     a: `Email ${CONTACT_EMAIL}. We reply within a few days.`,
   },
+];
+
+// Partners shown in the Affiliations section. Only confirmed ones are shown;
+// add the McGill University Health Centre here once it is official.
+export const affiliations: { name: string; role: string; url?: string; confirmed: boolean }[] = [
+  { name: "District 3", role: "Accelerator Program", url: "https://www.district3.co", confirmed: true },
+  { name: "Concordia University", role: "Collaborating university", url: "https://www.concordia.ca", confirmed: true },
+  { name: "McGill University Health Centre", role: "Research partner", confirmed: false },
+];
+
+// News for the ticker above the footer, newest first. The only part of the site that
+// changes often: edit this list and redeploy.
+export const news: { date: string; text: string }[] = [
+  { date: "2026", text: "Kaskaraa Instruments joins the District 3 Accelerator Program" },
+  { date: "2026", text: "Collaborating with Concordia University engineers on our first machine" },
+  { date: "2025", text: "Kaskaraa Instruments incorporated in Montreal" },
 ];
