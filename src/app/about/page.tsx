@@ -33,7 +33,7 @@ const around: { title: string; name: string; text: string }[] = [
   {
     title: "University",
     name: "Concordia University",
-    text: "We collaborate with Concordia University on our first machine.",
+    text: "We collaborate with Concordia University.",
   },
   {
     title: "Outreach",
@@ -63,7 +63,6 @@ export default function AboutPage() {
         <p className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-center text-base text-ink-2" data-reveal>
           <span>Incorporated in Montreal, 2025</span>
           <span>Four founders</span>
-          <span>First machine being built</span>
         </p>
       </section>
 

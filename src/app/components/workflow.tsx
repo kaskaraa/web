@@ -15,11 +15,10 @@ const OURS = stages.findIndex((s) => s.ours);
 // Each stage gets one of the stain colours, so the pipeline reads as colour moving down the line.
 const tint = ["var(--color-nuclear)", "var(--color-collagen)", "var(--color-dab)", "var(--color-accent)", "var(--color-eosin-deep)"];
 
-// Only what is already public: who makes the slide, how it is checked, where things stand.
+// Only what is already public: who makes the slide and how it is checked.
 const compare: { row: string; today: string; ours: string }[] = [
   { row: "Made by", today: "A histotechnologist, by hand, one slide at a time", ours: "The machine" },
   { row: "Checked", today: "By eye, at the bench", ours: "By a camera, before the slide moves on" },
-  { row: "Where it stands", today: "How nearly every lab works today", ours: "The first machine is being built in Montreal" },
 ];
 
 export default function Workflow() {
