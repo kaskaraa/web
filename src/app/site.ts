@@ -89,6 +89,6 @@ export const affiliations: { name: string; role: string; url?: string; confirmed
 // changes often: edit this list and redeploy.
 export const news: { date: string; text: string }[] = [
   { date: "2026", text: "Kaskaraa Instruments joins the District 3 Accelerator Program" },
-  { date: "2026", text: "Collaborating with Concordia University engineers on our first machine" },
+  { date: "2026", text: "Collaborating with Concordia University" },
   { date: "2025", text: "Kaskaraa Instruments incorporated in Montreal" },
 ];
