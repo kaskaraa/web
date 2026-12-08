@@ -41,14 +41,13 @@
   --animate-*: initial;
   --container-*: initial;
 
-  /* Colour. Seven tokens; nothing else in UI code. Contrast is measured on paper. */
+  /* Colour. Six tokens; nothing else in UI code. Contrast is measured on paper. */
   --color-paper: #f3f4f3;    /* ground. OKLCH L0.966 C0.002 h146 */
   --color-white: #ffffff;    /* inside the detail plate only (transmitted light) */
   --color-ink: #141617;      /* text, marks, rules that carry data. 16.46:1. Also the one dark ground. */
   --color-ink-2: #55595c;    /* second tone: captions, sources, secondary text, hatch, link underline. 6.41:1 */
   --color-rule: #c9cccc;     /* row hairlines between records. 1.47:1 (structural only, never data) */
-  --color-lamp: #a06a12;     /* SIGNAL, for marks and fills only. 4.17:1 (>=3:1 for marks) */
-  --color-lamp-ink: #8a5a0c; /* SIGNAL as text. 5.37:1 */
+  --color-accent: #4a2d7a;   /* SIGNAL: Hematoxylin, the brand accent. Marks, fills and text. 9.78:1 */
   /* On the dark ground (ink), text is paper: 16.46:1. No other colour on dark. */
 
   /* Type */
@@ -184,10 +183,10 @@ strong, b { font-weight: 600; }
   .hatch-on { background: repeating-linear-gradient(135deg, var(--color-ink-2) 0 1px, transparent 1px 3px); }
 }
 
-/* The marker on a dated list's rail (the slide timeline, news): one size, and Today a size up in lamp.
+/* The marker on a dated list's rail (the slide timeline, news): one size, and Today a size up in accent.
    Rows are py-4, so this top puts the mark on the first line's x-height. */
 .tick { position: absolute; left: -4px; top: 1.8125rem; width: 7px; height: 7px; background: var(--color-ink); }
-.tick-now { left: -5px; top: 1.75rem; width: 9px; height: 9px; background: var(--color-lamp); }
+.tick-now { left: -5px; top: 1.75rem; width: 9px; height: 9px; background: var(--color-accent); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0ms !important; }

@@ -81,13 +81,13 @@ export default function VacancyChart() {
             return (
               <div key={y} className="relative">
                 <span
-                  className={`absolute bottom-0 inset-x-0 ${solid ? "bg-lamp" : on ? "hatch hatch-on" : "hatch"}`}
+                  className={`absolute bottom-0 inset-x-0 ${solid ? "bg-accent" : on ? "hatch hatch-on" : "hatch"}`}
                   style={{ height: `${h}%` }}
                 />
                 <span
                   className={`absolute bg-paper px-1 text-center whitespace-nowrap transition-colors duration-[var(--dur-hover)] ease-out ${
                     solid
-                      ? "left-1/2 -translate-x-1/2 text-small text-lamp-ink sm:text-h3 lg:text-h2-sm"
+                      ? "left-1/2 -translate-x-1/2 text-small text-accent sm:text-h3 lg:text-h2-sm"
                       : `left-1/2 -translate-x-1/2 text-small ${on ? "text-ink" : "text-ink-2"}`
                   }`}
                   style={{ bottom: `calc(${h}% + 0.5rem)` }}
@@ -122,7 +122,7 @@ export default function VacancyChart() {
         {vacancy.map(([y], i) => (
           <span
             key={y}
-            className={`transition-colors duration-[var(--dur-hover)] ease-out ${i === last ? "text-lamp-ink" : i === active ? "text-ink" : "text-ink-2"} ${
+            className={`transition-colors duration-[var(--dur-hover)] ease-out ${i === last ? "text-accent" : i === active ? "text-ink" : "text-ink-2"} ${
               i === active ? "underline decoration-1 underline-offset-[0.25em]" : ""
             }`}
           >

@@ -21,7 +21,7 @@ const ratio = (um: number) => {
 };
 
 // Pick a bar to lay a 4 µm line across it and read how many sections fit in its thickness.
-// The section bar is solid lamp; the others are hatched, denser when picked.
+// The section bar is solid accent; the others are hatched, denser when picked.
 export default function ScaleBars() {
   const [pick, setPick] = useState(0);
   const t = things[pick];
@@ -30,7 +30,7 @@ export default function ScaleBars() {
     <div>
       <p className="label mb-8" aria-live="polite">
         {t.ours ? (
-          <span className="text-lamp-ink">Tissue section, 4 {um}</span>
+          <span className="text-accent">Tissue section, 4 {um}</span>
         ) : (
           <>
             <span className="text-ink">{t.name}, {t.um} {um}</span>{" "}
@@ -56,14 +56,14 @@ export default function ScaleBars() {
             >
               <span
                 className={`absolute inset-x-0 text-center leading-none whitespace-nowrap transition-colors duration-[var(--dur-hover)] ease-out ${
-                  x.ours ? "font-demi text-lamp-ink" : `text-small ${on ? "text-ink" : "text-ink-2"}`
+                  x.ours ? "font-demi text-accent" : `text-small ${on ? "text-ink" : "text-ink-2"}`
                 }`}
                 style={{ bottom: `calc(${x.um * PX}px + 0.625rem)` }}
               >
                 {x.um} &micro;m
               </span>
               <span
-                className={`block w-full ${x.ours ? "bg-lamp" : on ? "hatch hatch-on" : "hatch"}`}
+                className={`block w-full ${x.ours ? "bg-accent" : on ? "hatch hatch-on" : "hatch"}`}
                 style={{ height: `${x.um * PX}px` }}
               />
               {/* The 4 µm line, laid across the picked bar at the height of one section. */}
@@ -82,7 +82,7 @@ export default function ScaleBars() {
         {things.map((x, i) => (
           <span
             key={x.name}
-            className={`transition-colors duration-[var(--dur-hover)] ease-out ${x.ours ? "text-lamp-ink" : i === pick ? "text-ink" : "text-ink-2"}`}
+            className={`transition-colors duration-[var(--dur-hover)] ease-out ${x.ours ? "text-accent" : i === pick ? "text-ink" : "text-ink-2"}`}
           >
             {x.name}
           </span>

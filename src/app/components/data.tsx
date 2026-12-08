@@ -45,7 +45,7 @@ export default function Data() {
                   aria-hidden="true"
                   className={e.now ? "tick tick-now" : "tick"}
                 />
-                <span className={`font-demi ${e.now ? "text-lamp-ink" : "text-ink"}`}>{e.year}</span>
+                <span className={`font-demi ${e.now ? "text-accent" : "text-ink"}`}>{e.year}</span>
                 <span className={e.now ? "font-demi" : ""}>{e.text}</span>
               </li>
             ))}

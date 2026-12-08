@@ -4,7 +4,7 @@ Direction "Plate", built December 2026. It replaces the caladan.bio-derived look
 
 ## Governing rule
 
-The site reads like a page from a precise, modern scientific atlas: one ink on a cool glass-white ground, real data set straight on the page, and one hand-tinted plate. **The stained H&E specimen in the hero is the only saturated object on the site.** Everything else is ink, one grey and space. One dull signal colour, lamp ochre, marks the four things the argument is about and nothing else.
+The site reads like a page from a precise, modern scientific atlas: one ink on a cool glass-white ground, real data set straight on the page, and one hand-tinted plate. **The stained H&E specimen in the hero is the only multi-coloured object on the site.** Everything else is ink, one grey and space. One signal colour, the brand accent Hematoxylin purple, marks the four things the argument is about and nothing else.
 
 Test for any change: does this section still look like an atlas page (one ink, real data, one tinted specimen)? A pastel card, a glow, a second accent, a decoration that carries no reading, or an entrance animation fails it.
 
@@ -17,11 +17,10 @@ Test for any change: does this section still look like an atlas page (one ink, r
 | `ink` | `#141617` | Text, marks, data rules. Also the one dark ground (home `#approach`). | 16.46:1 |
 | `ink-2` | `#55595c` | Second tone: captions, sources, secondary text, hatch, link underlines. | 6.41:1 |
 | `rule` | `#c9cccc` | Hairlines between records only. Never data. | 1.47:1 |
-| `lamp` | `#a06a12` | Signal, marks and fills only. | 4.17:1 |
-| `lamp-ink` | `#8a5a0c` | Signal as text. | 5.37:1 |
+| `accent` | `#4a2d7a` | Signal: Hematoxylin, the brand accent. Marks, fills and text. | 9.78:1 |
 
 - On the dark ground the text is `paper`; no other colour is used there.
-- **Lamp is used in exactly four places**: the 2024 vacancy bar and its value; "Today" in "The slide got left behind" (marker and year); "Slide preparation" in the journey (name and selection underline); the 4 µm "Tissue section" bar on /about (bar, value, name, readout). Anything else in lamp is a bug, including focus, selection, hover, links and borders. Emphasis in charts is also carried by form (solid against hatched), so colour is never the only cue.
+- **The accent is used in exactly four places**: the 2024 vacancy bar and its value; "Today" in "The slide got left behind" (marker and year); "Slide preparation" in the journey (name and selection underline); the 4 µm "Tissue section" bar on /about (bar, value, name, readout). Anything else in the accent is a bug, including focus, selection, hover, links and borders. Emphasis in charts is also carried by form (solid against hatched), so colour is never the only cue.
 - Specimen colours (hematoxylin, eosin, red cells) live only in `scripts/art/specimen.mjs` and the generated SVGs.
 - Hex values outside `globals.css` are allowed only in `opengraph-image.tsx` (it cannot read CSS): ground `#141617`, text `#f3f4f3`, bottom line `#a9adaf`.
 - No dark mode.
@@ -45,7 +44,7 @@ Test for any change: does this section still look like an atlas page (one ink, r
 - Nav: opaque paper bar, one row, sticky from 768px. On phones it holds only the wordmark and Contact (the four section anchors repeat the page order) and is not sticky. No link carries a permanent current-state mark: they are anchors on one page. Footer on paper, ending in the stippled wordmark.
 - Home hero on lg: the slide (64% of the width) and the detail plate (420 units square) stand side by side, so the H1, slide, leader lines and plate fit the first 1440x900 screen; the caption sits bottom-left, level with the plate's foot. Below lg the plate sits under the slide.
 - Home contact on lg: the news log stands beside the heading and email (cols 9-12) instead of under them.
-- Dated lists (the slide timeline, news) share one marker, `.tick` (7px ink square), with `.tick-now` (9px lamp) for Today.
+- Dated lists (the slide timeline, news) share one marker, `.tick` (7px ink square), with `.tick-now` (9px accent) for Today.
 
 ## Drawings (`scripts/art/`, `npm run art`)
 
@@ -53,7 +52,7 @@ Made offline, deterministic (one seed, forked per asset), committed under `publi
 
 | Asset | What it is |
 | --- | --- |
-| `specimen-{1280,720,390}.svg` | The hero: a glass slide with an H&E section from a modelled colon tissue. A continuous stain field (eosin, hematoxylin and red cells laid by transmitted light, `wash.mjs`, an embedded WebP) sits under weighted Voronoi stippling; mucosal nuclei are short strokes down the crypts, stromal and inner-muscle nuclei spindles along the fibres. The only coloured object on the site. |
+| `specimen-{1280,720,390}.svg` | The hero: a glass slide with an H&E section from a modelled colon tissue. A continuous stain field (eosin, hematoxylin and red cells laid by transmitted light, `wash.mjs`, an embedded WebP) sits under weighted Voronoi stippling; mucosal nuclei are short strokes down the crypts, stromal and inner-muscle nuclei spindles along the fibres. The only multi-coloured object on the site. |
 | `detail.svg` | The detail plate: a square at higher power, joined to a small source square on the slide by two hairline leader lines (`art.json` holds the source position). Crypts as test tubes (round bases, oblique ones with round tops) with a slit lumen, lined by oriented nuclei and clear goblet cells with pink rims; lamina propria with lymphocytes, plasma cells and capillaries; muscularis mucosae at the foot. The same stain field under the stipple; the surface sits at the top edge (a sliver of glass at most). Static. |
 | `unstained.svg` | The same section in one ink, paper dots, behind the home dark beat at 11% opacity: the slide before the stain. Static. |
 | `wordmark-{1280,390}.svg` | The footer "kaskaraa", set in Avenir Next Demi and stippled in ink, denser at the outline. |
@@ -65,10 +64,10 @@ Rules: no AI-generated images, no product renders, no 3D objects in the hero, no
 ## Charts
 
 - Bars are square-topped, sit on a 1px ink baseline, and carry their values at the caps; no y-axis, no gridlines, no tooltips.
-- Context bars are `.hatch` (135°, 6px pitch, ink-2 outline); the picked or scrubbed bar gets `.hatch-on` (3px pitch); the focus bar is solid lamp. These two hatch patterns are the only gradients allowed.
+- Context bars are `.hatch` (135°, 6px pitch, ink-2 outline); the picked or scrubbed bar gets `.hatch-on` (3px pitch); the focus bar is solid accent. These two hatch patterns are the only gradients allowed.
 - **Vacancy** (home): scrubbable by hover, drag (pointer capture, `touch-pan-y`) or arrows/Home/End; a 1px ink hairline runs from the baseline to the active bar's cap with a 5px square at the cap, so it never crosses a value label; it moves by transform only and stays visible on 2024, where it runs up through the solid bar. The readout above is `aria-live`. Pointer leave returns to 2024. No screen-reader table (its column heads would be new copy); the slider's `aria-valuetext` carries each value.
 - **2.1M**: plain type, figure, sentence, source.
-- **The slide got left behind**: a dated log on a 1px ink-2 rule with square markers; Today is the lamp one.
+- **The slide got left behind**: a dated log on a 1px ink-2 rule with square markers; Today is the accent one.
 - **Thickness** (/about): four buttons, to scale at 2px per µm; hover, focus or click picks one; a 1px ink line with a 2px paper outline is laid across the picked bar at 4 µm; the readout above is `aria-live` in `.label`.
 - Every chart keeps its source line next to it.
 
@@ -108,12 +107,12 @@ The complete inventory. Nothing else moves, nothing waits for scroll to appear, 
 Kept from the earlier DESIGN.md; superseded items are marked.
 
 - **Reference** (2026-12-02): caladan.bio layout and pacing, Kaskaraa's own colours, type and words. *Superseded by Plate (2026-12-08): Domenico wanted about 80% of the visual layer replaced.*
-- **Colour** (2026-12-04): Domenico found three colours flat and asked for colour that flows like Apple's sites, which added the stain palette, page-colour flow and blooms. *Superseded (2026-12-08): he named the purple plus four stains as too many colours and the blooms as a gimmick. Hematoxylin purple now survives only inside the specimen; whether it is a binding brand colour (Nathan's brand doc) is open for Domenico.*
+- **Colour** (2026-12-04): Domenico found three colours flat and asked for colour that flows like Apple's sites, which added the stain palette, page-colour flow and blooms. *Superseded (2026-12-08): he named the purple plus four stains as too many colours and the blooms as a gimmick. The first Plate build used an ochre signal instead of purple. Decided 2026-12-08 after team feedback: the signal is the brand accent, Hematoxylin purple `#4a2d7a`, in four places only; the stain palette and blooms stay gone.*
 - **Monospace** (2026-12-07, after the Unslop audit): no monospace outside code; small labels in Avenir Demi small capitals. Still in force.
 - **Hero headline** (2026-12-07): Title Case, as Majed approved. Still in force.
 - **Section labels** (2026-12-07): numbered labels such as "01 Journey" removed as a generated-site tell; do not bring back. The ruled section lines with registration crosses that he kept that day were removed in Plate (named as a gimmick in the redesign brief; conflict noted).
 - **3D hero** (2026-12-04): a 3D wax block with a section ribbon was rejected as corny. No 3D objects in the hero.
-- **Journey selection** (2026-12-04): the selected stage is marked by colour and an underline; a sprung box around it was rejected. Plate keeps the underline, in lamp.
+- **Journey selection** (2026-12-04): the selected stage is marked by colour and an underline; a sprung box around it was rejected. Plate keeps the underline, in the accent.
 - **Chart interaction** (2026-12-04): scrubbing and readouts came from his brief; no hover tooltips. Still in force.
 - **Footer wordmark** (2026-12-02): Domenico liked the large closing wordmark. Kept, now stippled in ink.
 - **News** (2026-12-04 Majed meeting): the ticker was "the only moving strip". *Superseded: the ticker was named a gimmick; the three items are now a static dated log.*
@@ -124,7 +123,7 @@ Kept from the earlier DESIGN.md; superseded items are marked.
 
 ### Open for Domenico (built as stated, change on his word)
 
-1. Lamp ochre replaces Hematoxylin purple as the UI signal.
+1. Paper `#f3f4f3` and ink `#141617` differ from the brand document (`#F7F6F2`, `#17161A`). The share image ground is ink; before the redesign it was the accent purple.
 2. The hero caption ("FIG. 1 …", Montréal coordinates) is kept verbatim but reads as costume; proposal to cut it.
 3. The screen-reader data table was removed in fix round 1: its column heads ("Year", "Vacancy rate") were copy not in CONTENT.md. Add it back only if Domenico approves the words. The thickness chart has no table: its buttons already read "{name}, {um} micrometres".
 4. Monochrome portraits and lab photo (the alternative is a shared colour grade).

@@ -124,9 +124,9 @@ export default function Workflow({ children }: { children: React.ReactNode }) {
                 <li key={s.name} className="grid grid-cols-[3rem_1fr] items-baseline border-b border-rule py-6">
                   <span aria-hidden="true" className="label">{nn(i)}</span>
                   <div>
-                    <p className={`w-fit text-h3 ${s.ours ? "text-lamp-ink" : "text-ink"}`}>
+                    <p className={`w-fit text-h3 ${s.ours ? "text-accent" : "text-ink"}`}>
                       {s.name}
-                      {s.ours && <span aria-hidden="true" className="mt-2 block h-0.5 w-full bg-lamp" />}
+                      {s.ours && <span aria-hidden="true" className="mt-2 block h-0.5 w-full bg-accent" />}
                     </p>
                     {s.ours ? (
                       <dl className="mt-4">
@@ -176,14 +176,14 @@ export default function Workflow({ children }: { children: React.ReactNode }) {
                       <span aria-hidden="true" className="label">{nn(i)}</span>
                       <span
                         className={`block w-fit text-h3 transition-colors duration-[var(--dur-hover)] ease-out ${
-                          s.ours ? "text-lamp-ink" : on ? "text-ink" : "text-ink-2"
+                          s.ours ? "text-accent" : on ? "text-ink" : "text-ink-2"
                         }`}
                       >
                         {s.name}
                         <span
                           aria-hidden="true"
                           className={`mt-1.5 block h-0.5 w-full origin-left transition-transform duration-[var(--dur-state)] ease-out ${
-                            s.ours ? "bg-lamp" : "bg-ink"
+                            s.ours ? "bg-accent" : "bg-ink"
                           } ${on ? "scale-x-100" : "scale-x-0"}`}
                         />
                       </span>
