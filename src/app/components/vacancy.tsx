@@ -34,7 +34,7 @@ export default function VacancyChart() {
 
   return (
     <div className="mt-10 flex flex-1 flex-col justify-end">
-      <p className="mb-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-ink/20 pt-3 font-mono text-xs uppercase tracking-[0.08em] text-ink-2 tabular-nums" aria-live="polite">
+      <p className="mb-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-ink/20 pt-3 font-semibold text-xs uppercase tracking-[0.08em] text-ink-2 tabular-nums" aria-live="polite">
         <span>ASCP {year}</span>
         <span className="text-ink">{v.toFixed(1)}% vacant</span>
         <span className={active ? "text-accent" : ""}>{active ? `${g > 0 ? "+" : ""}${g}% since 2017` : "Baseline"}</span>
@@ -49,6 +49,7 @@ export default function VacancyChart() {
         aria-valuenow={active}
         aria-valuetext={`${year}: ${v}% vacant${active ? `, up ${g}% since 2017` : ""}`}
         onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
           setScrubbing(true);
           pick(e.clientX);
         }}
@@ -79,7 +80,7 @@ export default function VacancyChart() {
             return (
               <div key={y} className="relative">
                 <span
-                  className={`bar-label absolute inset-x-0 z-10 mx-auto w-fit bg-tint px-1.5 text-center tabular-nums leading-none whitespace-nowrap transition-colors duration-300 ${
+                  className={`bar-label absolute inset-x-0 z-10 mx-auto w-fit bg-tint px-1.5 text-center tabular-nums leading-none whitespace-nowrap transition-colors duration-150 ${
                     solid ? "text-2xl sm:text-3xl xl:text-4xl font-light text-accent" : `text-base sm:text-xl ${on ? "text-accent" : ""}`
                   }`}
                   style={{ bottom: `calc(${h}% + 0.5rem)`, "--i": i } as React.CSSProperties}
@@ -87,7 +88,7 @@ export default function VacancyChart() {
                   {val}%
                 </span>
                 <span
-                  className={`bar gauge absolute inset-x-0 bottom-0 rounded-t-xl transition-colors duration-300 ${solid ? "bg-accent" : on ? "bg-accent/45" : "bg-accent/30"}`}
+                  className={`bar gauge absolute inset-x-0 bottom-0 rounded-t-xl transition-colors duration-150 ${solid ? "bg-accent" : on ? "bg-accent/45" : "bg-accent/30"}`}
                   style={
                     {
                       height: `${h}%`,
@@ -112,7 +113,7 @@ export default function VacancyChart() {
       </div>
       <div className="mt-3 grid grid-cols-5 gap-3 sm:gap-6 text-center text-sm sm:text-base text-ink-2 tabular-nums">
         {vacancy.map(([y], i) => (
-          <span key={y} className={`transition-colors duration-300 ${i === active ? "text-accent font-semibold" : ""}`}>
+          <span key={y} className={`transition-colors duration-150 ${i === active ? "text-accent font-semibold" : ""}`}>
             {y}
           </span>
         ))}

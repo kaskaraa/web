@@ -12,7 +12,7 @@ export default function Navbar() {
           <Link href="/#problem" className="hidden md:inline px-3 py-2 hover:text-accent">Problem</Link>
           <Link href="/#approach" className="hidden md:inline px-3 py-2 hover:text-accent">Approach</Link>
           <Link href="/#team" className="hidden sm:inline px-3 py-2 hover:text-accent">Team</Link>
-          <Link href="/#contact" className="pill ml-2 !min-h-9 !px-4 hover:bg-ink hover:text-paper">Contact</Link>
+          <Link href="/#contact" className="pill ml-2 !min-h-9 pointer-coarse:!min-h-11 !px-4 hover:bg-ink hover:text-paper">Contact</Link>
         </nav>
       </div>
     </header>

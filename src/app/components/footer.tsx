@@ -12,12 +12,12 @@ export default function Footer() {
             <span className="text-tint-2">Automation for the histology lab</span>
           </p>
           <p className="flex flex-col gap-1.5">
-            <Link href="/#team" className="hover:text-paper">Team</Link>
-            <Link href="/about" className="hover:text-paper">About</Link>
+            <Link href="/#team" className="pointer-coarse:py-2 hover:text-paper">Team</Link>
+            <Link href="/about" className="pointer-coarse:py-2 hover:text-paper">About</Link>
           </p>
           <p className="flex flex-col gap-1.5">
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-paper">LinkedIn</a>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-paper">Email</a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="pointer-coarse:py-2 hover:text-paper">LinkedIn</a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="pointer-coarse:py-2 hover:text-paper">Email</a>
           </p>
           <p>
             Montreal, Quebec

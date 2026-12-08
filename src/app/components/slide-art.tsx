@@ -141,7 +141,7 @@ export default function SlideArt() {
       aria-label="Illustration of a stained tissue section on a glass microscope slide"
       className="flex aspect-[4/3] sm:aspect-[3/1] overflow-hidden rounded-[1.75rem] border border-ink/25 bg-white/60 shadow-[0_30px_60px_-30px_rgba(74,45,122,0.35)]"
     >
-      <div className="hidden sm:flex w-[17%] shrink-0 flex-col justify-between border-r border-ink/15 bg-tint/70 p-4 lg:p-6 font-mono text-[0.6875rem] lg:text-xs leading-relaxed text-ink-2">
+      <div className="hidden sm:flex w-[17%] shrink-0 flex-col justify-between border-r border-ink/15 bg-tint/70 p-4 lg:p-6 font-semibold text-[0.6875rem] lg:text-xs leading-relaxed text-ink-2">
         <span>
           KASKARAA
           <br />

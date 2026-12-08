@@ -21,7 +21,7 @@
   /* paper: paraffin wax. accent: hematoxylin. */
   --color-paper: #f7f6f2;
   --color-ink: #17161a;
-  --color-ink-2: #5c5a63;
+  --color-ink-2: rgb(23 22 26 / 0.7);
   --color-rule: #d8d5cc;
   --color-accent: #4a2d7a;
   /* text on the accent and ink fields, tinted from the field */
@@ -120,7 +120,17 @@ a {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s ease-out;
+}
+
+/* Press feedback: buttons answer on pointer-down. */
+.press {
+  transition: transform 0.1s ease-out;
+}
+
+.pill:active,
+.press:active {
+  transform: scale(0.96);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -312,17 +322,17 @@ a {
 }
 
 .scrub-line {
-  transition: left 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
+  transition: left 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
 }
 
 .panel-in {
-  animation: panel-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: panel-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(0.5rem);
+    transform: translateY(0.25rem);
   }
 }
 
@@ -394,8 +404,8 @@ a {
 
 .lift {
   transition:
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .lift:hover {

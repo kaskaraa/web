@@ -67,7 +67,7 @@ export default function AboutPage() {
       </section>
 
       <section className="wrap py-16 sm:py-24">
-        <div className="rounded-3xl border border-ink/25 bg-white/60 overflow-hidden" data-reveal>
+        <div className="rounded-3xl bg-dab-tint overflow-hidden" data-reveal>
           <div className="px-6 pt-12 sm:px-14 sm:pt-16 text-center">
             <h2 className="display text-4xl sm:text-6xl">Why &ldquo;Kaskaraa&rdquo;</h2>
             <p className="mx-auto mt-6 max-w-[52ch] text-xl leading-relaxed">

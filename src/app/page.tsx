@@ -39,16 +39,16 @@ export default function Home() {
           <div className="tilt-in" data-progress="enter">
             <SlideArt />
           </div>
-          <p className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 px-1 font-mono text-[0.6875rem] tracking-[0.1em] text-ink-2">
+          <p className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 px-1 font-semibold text-[0.6875rem] tracking-[0.1em] text-ink-2">
             <span>FIG. 1 &nbsp;H&amp;E TISSUE SECTION ON A GLASS SLIDE, 4 &micro;m.</span>
-            <span className="tabular-nums">MONTR&Eacute;AL &nbsp;45.50&deg; N &nbsp;73.57&deg; W</span>
+            <span>MONTR&Eacute;AL &nbsp;45.50&deg; N &nbsp;73.57&deg; W</span>
           </p>
         </div>
       </div>
 
       <div data-tone={TONE.nuclear}>
         <div className="mt-14 sm:mt-20">
-          <Reg label="01 Journey" />
+          <Reg />
         </div>
 
         <section id="journey" className="wrap py-16 sm:py-24 scroll-mt-24">
@@ -66,7 +66,7 @@ export default function Home() {
 
       <div data-tone={TONE.paper}>
         <div className="pb-16 sm:pb-24">
-          <Reg label="02 Problem" />
+          <Reg />
         </div>
 
         <section id="problem" className="wrap pb-16 sm:pb-24 scroll-mt-24">
@@ -89,8 +89,7 @@ export default function Home() {
             />
           </div>
           <div className="approach-copy relative wrap text-center">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-tint-2">03 Approach</p>
-            <h2 className="display mx-auto mt-6 max-w-[16ch] text-5xl sm:text-7xl lg:text-8xl text-paper">
+            <h2 className="display mx-auto max-w-[16ch] text-5xl sm:text-7xl lg:text-8xl text-paper">
               Automation that raises the standard.
             </h2>
             <p className="mx-auto mt-10 max-w-[52ch] text-xl sm:text-2xl leading-relaxed text-tint">
@@ -104,7 +103,7 @@ export default function Home() {
 
       <div data-tone={TONE.sand}>
         <div className="pt-20 sm:pt-28 pb-16 sm:pb-24">
-          <Reg label="04 Why now" />
+          <Reg />
         </div>
 
         <section id="why" className="wrap pb-20 sm:pb-32 scroll-mt-24">
@@ -144,7 +143,7 @@ export default function Home() {
           ]}
         />
         <div className="relative pb-14 sm:pb-20">
-          <Reg label="05 Team" dark />
+          <Reg dark />
         </div>
         <div id="team" className="relative wrap scroll-mt-24">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-center" data-reveal>
@@ -168,7 +167,7 @@ export default function Home() {
           <ul className="mt-20 sm:mt-28 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
               <li key={m.name} className="rise" data-reveal style={{ "--delay": `${i * 0.1}s` } as React.CSSProperties}>
-                <div className="lift overflow-hidden rounded-3xl bg-tint-2/10">
+                <div className="overflow-hidden rounded-3xl bg-tint-2/10">
                   <Image
                     src={m.image}
                     alt={`Portrait of ${m.name}`}
@@ -187,7 +186,7 @@ export default function Home() {
         </div>
 
         <div className="relative pt-24 sm:pt-32 pb-12 sm:pb-16">
-          <Reg label="06 Affiliations" dark />
+          <Reg dark />
         </div>
         <div id="affiliations" className="relative wrap scroll-mt-24">
           <ul className="grid gap-4 md:grid-cols-2">
@@ -197,10 +196,10 @@ export default function Home() {
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="lift group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-tint-2/20 bg-tint-2/[0.06] p-8 sm:p-10 hover:border-tint-2/40"
+                  className="lift group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-tint-2/[0.06] p-8 sm:p-10 hover:bg-tint-2/[0.1]"
                 >
                   <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 ${i % 2 ? "bg-collagen" : "bg-eosin"}`} />
-                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-tint-2">{a.role}</span>
+                  <span className="font-semibold text-xs uppercase tracking-[0.12em] text-tint-2">{a.role}</span>
                   <span className="mt-10 display text-4xl sm:text-5xl text-tint group-hover:text-paper">{a.name}</span>
                 </a>
               </li>
@@ -231,10 +230,10 @@ export default function Home() {
 
         {/* News: the one part of the site that changes often. Edit `news` in site.ts. */}
         <div className="ticker-wrap relative overflow-hidden border-y border-tint-2/20 bg-accent py-4 text-paper" aria-label="News">
-          <ul className="ticker font-mono text-sm tracking-[0.06em]">
+          <ul className="ticker text-sm">
             {[...news, ...news].map((n, i) => (
               <li key={i} aria-hidden={i >= news.length} className="flex shrink-0 items-center gap-4 px-8 whitespace-nowrap">
-                <span className="text-tint-2 tabular-nums">{n.date}</span>
+                <span className="text-tint-2">{n.date}</span>
                 <span>{n.text}</span>
                 <span aria-hidden="true" className="ml-8 h-1.5 w-1.5 rounded-full bg-eosin" />
               </li>

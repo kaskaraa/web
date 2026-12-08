@@ -24,7 +24,7 @@ export default function ScaleBars() {
 
   return (
     <div>
-      <p className="mb-6 border-t border-ink/20 pt-3 font-mono text-xs uppercase tracking-[0.08em] text-ink-2 tabular-nums" aria-live="polite">
+      <p className="mb-6 border-t border-ink/20 pt-3 font-semibold text-xs uppercase tracking-[0.08em] text-ink-2 tabular-nums" aria-live="polite">
         {t.ours ? (
           <span className="text-accent">Tissue section, 4 <span className="normal-case">µm</span></span>
         ) : (
@@ -57,14 +57,14 @@ export default function ScaleBars() {
                 {x.um} &micro;m
               </span>
               <span
-                className={`bar block w-full rounded-t-[3px] transition-colors duration-300 ${x.ours ? "bg-accent" : on ? "bg-accent/45" : "bg-accent/30 group-hover:bg-accent/40"}`}
+                className={`bar block w-full rounded-t-[3px] transition-colors duration-150 ${x.ours ? "bg-accent" : on ? "bg-accent/45" : "bg-accent/30 group-hover:bg-accent/40"}`}
                 style={{ height: `${x.um * PX}px`, "--i": i } as React.CSSProperties}
               />
               {/* The 4 µm line, laid across the picked bar at the height of one section. */}
               {!x.ours && (
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -inset-x-1.5 h-px bg-accent shadow-[0_0_0_1px_rgba(233,227,242,0.9),0_0_10px_rgba(74,45,122,0.55)] transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}
+                  className={`pointer-events-none absolute -inset-x-1.5 h-px bg-accent shadow-[0_0_0_1px_rgba(233,227,242,0.9)] transition-opacity duration-150 ${on ? "opacity-100" : "opacity-0"}`}
                   style={{ bottom: `${SECTION * PX}px` }}
                 />
               )}

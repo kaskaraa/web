@@ -74,7 +74,7 @@ export default function Workflow() {
     <div className={scrolly ? "sticky top-0 flex h-screen flex-col justify-center pt-16" : ""}>
     <figure data-reveal>
       {scrolly && (
-        <p aria-hidden="true" className="mb-10 text-center font-mono text-xs uppercase tracking-[0.1em] text-ink-2">
+        <p aria-hidden="true" className="mb-10 text-center font-semibold text-xs uppercase tracking-[0.1em] text-ink-2">
           From patient to diagnosis
         </p>
       )}
@@ -101,16 +101,16 @@ export default function Workflow() {
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
                 onClick={() => setPinned(i)}
-                className="flex w-full items-center gap-4 rounded-2xl px-3 py-4 text-left md:flex-col md:gap-5 md:text-center"
+                className="press flex w-full items-center gap-4 rounded-2xl px-3 py-4 text-left md:flex-col md:gap-5 md:text-center"
               >
                 <span
-                  className={`block h-6 w-6 shrink-0 rounded-full border-2 transition-colors duration-300 ${
+                  className={`block h-6 w-6 shrink-0 rounded-full border-2 transition-colors duration-150 ${
                     s.ours ? "flow-pulse border-accent bg-paper" : i === active ? "" : "border-ink bg-ink"
                   }`}
                   style={i === active && !s.ours ? { borderColor: tint[i], background: tint[i] } : undefined}
                 />
                 <span
-                  className={`text-xl leading-snug underline-offset-[0.35em] decoration-1 transition-colors duration-300 md:px-2 ${
+                  className={`text-xl leading-snug underline-offset-[0.35em] decoration-1 transition-colors duration-150 md:px-2 ${
                     s.ours ? "font-semibold text-accent" : ""
                   } ${i === active ? "underline" : ""}`}
                   style={i === active && !s.ours ? { color: tint[i] } : undefined}
@@ -126,25 +126,25 @@ export default function Workflow() {
       <div id="stage-detail" className="mt-8 min-h-[13rem]" aria-live="polite">
         <div key={active} className="panel-in md:grid md:grid-cols-[1fr_auto] md:gap-12">
           <div>
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-ink-2 tabular-nums">
+          <p className="font-semibold text-xs uppercase tracking-[0.1em] text-ink-2 tabular-nums">
             Stage {String(active + 1).padStart(2, "0")} of 05 &nbsp;/&nbsp; {stage.name}
           </p>
           {stage.ours ? (
             <dl className="mt-5 grid border-t border-ink/30 text-lg leading-snug md:grid-cols-[minmax(9rem,1fr)_2fr_2fr]">
               <div className="contents" aria-hidden="true">
                 <dt className="hidden md:block py-3 pr-6" />
-                <dd className="hidden md:block py-3 pr-6 font-mono text-xs uppercase tracking-[0.1em] text-ink-2">Today</dd>
-                <dd className="hidden md:block py-3 font-mono text-xs uppercase tracking-[0.1em] text-accent">Kaskaraa</dd>
+                <dd className="hidden md:block py-3 pr-6 font-semibold text-xs uppercase tracking-[0.1em] text-ink-2">Today</dd>
+                <dd className="hidden md:block py-3 font-semibold text-xs uppercase tracking-[0.1em] text-accent">Kaskaraa</dd>
               </div>
               {compare.map((c) => (
                 <div key={c.row} className="contents">
-                  <dt className="border-t border-ink/15 pt-4 pb-1 md:py-4 pr-6 font-mono text-xs uppercase tracking-[0.1em] text-ink-2">{c.row}</dt>
+                  <dt className="border-t border-ink/15 pt-4 pb-1 md:py-4 pr-6 font-semibold text-xs uppercase tracking-[0.1em] text-ink-2">{c.row}</dt>
                   <dd className="md:border-t border-ink/15 py-1 md:py-4 pr-6">
-                    <span className="md:hidden font-mono text-xs uppercase tracking-[0.1em] text-ink-2">Today: </span>
+                    <span className="md:hidden font-semibold text-xs uppercase tracking-[0.1em] text-ink-2">Today: </span>
                     {c.today}
                   </dd>
                   <dd className="md:border-t border-ink/15 pt-1 pb-4 md:py-4 font-semibold text-accent">
-                    <span className="md:hidden font-mono text-xs font-normal uppercase tracking-[0.1em]">Kaskaraa: </span>
+                    <span className="md:hidden font-semibold text-xs uppercase tracking-[0.1em]">Kaskaraa: </span>
                     {c.ours}
                   </dd>
                 </div>
@@ -156,7 +156,7 @@ export default function Workflow() {
           </div>
           <span
             aria-hidden="true"
-            className="hidden md:block display text-[9rem] leading-[0.8] tabular-nums transition-colors duration-500"
+            className="hidden md:block display text-[9rem] leading-[0.8] transition-colors duration-500"
             style={{ color: tint[active] }}
           >
             {String(active + 1).padStart(2, "0")}

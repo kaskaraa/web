@@ -1,5 +1,5 @@
-// A ruled line across the column with registration crosses at both ends, and an optional
-// small label: the print-shop marks that frame each section.
+// A ruled line across the column with registration crosses at both ends: the print-shop
+// marks that frame each section.
 
 function Plus({ className }: { className: string }) {
   return (
@@ -10,18 +10,13 @@ function Plus({ className }: { className: string }) {
   );
 }
 
-export default function Reg({ label, dark = false }: { label?: string; dark?: boolean }) {
+export default function Reg({ dark = false }: { dark?: boolean }) {
   const line = dark ? "bg-tint-2/25 text-tint-2/70" : "bg-ink/15 text-ink/50";
   return (
     <div aria-hidden="true" className="wrap">
       <div className={`reg relative h-px ${line}`} data-reveal>
         <Plus className="-left-[7px]" />
         <Plus className="-right-[7px]" />
-        {label && (
-          <span className={`absolute left-8 top-1/2 -translate-y-1/2 px-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] ${dark ? "bg-deep text-tint-2" : "bg-paper text-ink-2"}`}>
-            {label}
-          </span>
-        )}
       </div>
     </div>
   );
