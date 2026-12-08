@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import JsonLd from "./components/jsonld";
-import Motion from "./components/motion";
 import { COMPANY, CONTACT_EMAIL, DESCRIPTION, LINKEDIN_URL, SITE_URL, TAGLINE, team } from "./site";
 import "./globals.css";
 
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { "max-snippet": -1, "max-image-preview": "large" } },
 };
 
-export const viewport: Viewport = { themeColor: "#f7f6f2" };
+export const viewport: Viewport = { themeColor: "#f3f4f3" };
 
 const organization = {
   "@context": "https://schema.org",
@@ -94,14 +93,15 @@ const organization = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA">
+    <html lang="en-CA" suppressHydrationWarning>
+      <head>
+        {/* Before paint: CSS switches the progressive layouts on `.js`, so nothing jumps. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-screen flex flex-col">
-        <div aria-hidden="true" className="frame-lines hidden lg:block">
-          <div className="mx-auto max-w-[77rem]" />
-        </div>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:text-paper focus:px-4 focus:py-2"
         >
           Skip to content
         </a>
@@ -109,7 +109,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main" className="flex-grow w-full">{children}</main>
         <Footer />
         <JsonLd data={organization} />
-        <Motion />
       </body>
     </html>
   );

@@ -19,6 +19,7 @@ const growth = (v: number) => Math.round((v / base - 1) * 100);
 export default function VacancyChart() {
   const last = vacancy.length - 1;
   const [active, setActive] = useState(last);
+  const go = setActive;
   const [scrubbing, setScrubbing] = useState(false);
   const plot = useRef<HTMLDivElement>(null);
 
@@ -26,18 +27,18 @@ export default function VacancyChart() {
     const r = plot.current?.getBoundingClientRect();
     if (!r) return;
     const i = Math.floor(((clientX - r.left) / r.width) * vacancy.length);
-    setActive(Math.max(0, Math.min(last, i)));
+    go(Math.max(0, Math.min(last, i)));
   };
 
   const [year, v] = vacancy[active];
   const g = growth(v);
 
   return (
-    <div className="mt-10 flex flex-1 flex-col justify-end">
-      <p className="mb-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-ink/20 pt-3 font-semibold text-xs uppercase tracking-[0.08em] text-ink-2 tabular-nums" aria-live="polite">
-        <span>ASCP {year}</span>
-        <span className="text-ink">{v.toFixed(1)}% vacant</span>
-        <span className={active ? "text-accent" : ""}>{active ? `${g > 0 ? "+" : ""}${g}% since 2017` : "Baseline"}</span>
+    <div>
+      <p className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-1" aria-live="polite">
+        <span className="label">ASCP {year}</span>
+        <span className="text-h3 text-ink">{v.toFixed(1)}% vacant</span>
+        <span className="font-demi text-ink-2">{active ? `${g > 0 ? "+" : ""}${g}% since 2017` : "Baseline"}</span>
       </p>
       <div
         ref={plot}
@@ -60,19 +61,19 @@ export default function VacancyChart() {
         onPointerCancel={() => setScrubbing(false)}
         onPointerLeave={() => {
           setScrubbing(false);
-          setActive(last);
+          go(last);
         }}
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft" || e.key === "ArrowDown") setActive((a) => Math.max(0, a - 1));
-          else if (e.key === "ArrowRight" || e.key === "ArrowUp") setActive((a) => Math.min(last, a + 1));
-          else if (e.key === "Home") setActive(0);
-          else if (e.key === "End") setActive(last);
+          if (e.key === "ArrowLeft" || e.key === "ArrowDown") go(Math.max(0, active - 1));
+          else if (e.key === "ArrowRight" || e.key === "ArrowUp") go(Math.min(last, active + 1));
+          else if (e.key === "Home") go(0);
+          else if (e.key === "End") go(last);
           else return;
           e.preventDefault();
         }}
-        className="relative cursor-ew-resize touch-pan-y select-none rounded-sm focus-visible:outline-offset-8"
+        className="relative cursor-ew-resize touch-pan-y select-none pt-12 focus-visible:outline-offset-8"
       >
-        <div className="grid h-56 sm:h-72 grid-cols-5 gap-3 sm:gap-6 border-b border-ink/30">
+        <div className="grid h-60 grid-cols-5 gap-3 border-b border-ink lg:h-80 lg:gap-6">
           {vacancy.map(([y, val], i) => {
             const h = (val / top) * 100;
             const solid = i === last;
@@ -80,40 +81,51 @@ export default function VacancyChart() {
             return (
               <div key={y} className="relative">
                 <span
-                  className={`bar-label absolute inset-x-0 z-10 mx-auto w-fit bg-tint px-1.5 text-center tabular-nums leading-none whitespace-nowrap transition-colors duration-150 ${
-                    solid ? "text-2xl sm:text-3xl xl:text-4xl font-light text-accent" : `text-base sm:text-xl ${on ? "text-accent" : ""}`
+                  className={`absolute bottom-0 inset-x-0 ${solid ? "bg-lamp" : on ? "hatch hatch-on" : "hatch"}`}
+                  style={{ height: `${h}%` }}
+                />
+                <span
+                  className={`absolute bg-paper px-1 text-center whitespace-nowrap transition-colors duration-[var(--dur-hover)] ease-out ${
+                    solid
+                      ? "left-1/2 -translate-x-1/2 text-small text-lamp-ink sm:text-h3 lg:text-h2-sm"
+                      : `left-1/2 -translate-x-1/2 text-small ${on ? "text-ink" : "text-ink-2"}`
                   }`}
-                  style={{ bottom: `calc(${h}% + 0.5rem)`, "--i": i } as React.CSSProperties}
+                  style={{ bottom: `calc(${h}% + 0.5rem)` }}
                 >
                   {val}%
                 </span>
-                <span
-                  className={`bar gauge absolute inset-x-0 bottom-0 rounded-t-xl transition-colors duration-150 ${solid ? "bg-accent" : on ? "bg-accent/45" : "bg-accent/30"}`}
-                  style={
-                    {
-                      height: `${h}%`,
-                      "--i": i,
-                      "--tick": solid ? "rgba(233,227,242,0.55)" : "rgba(74,45,122,0.35)",
-                      // One tick per percentage point, a longer one every five, read from the baseline.
-                      backgroundSize: `22% calc(100% / ${val}), 44% calc(500% / ${val})`,
-                    } as React.CSSProperties
-                  }
-                />
               </div>
             );
           })}
         </div>
-        <span
-          aria-hidden="true"
-          className="scrub-line pointer-events-none absolute -top-4 bottom-0 z-0 w-px bg-accent"
-          style={{ left: `calc(${((active + 0.5) / vacancy.length) * 100}% )` }}
-        >
-          <span className="absolute -left-[3px] -top-[3px] h-[7px] w-[7px] rounded-full bg-accent" />
+        {/* Scrub hairline: from the baseline up to the active bar's cap, square at the cap, so it never
+            crosses a value label. Moved by transforms only; on 2024 it runs up through the solid bar. */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-12 bottom-0 grid grid-cols-5 gap-3 [--gap:0.75rem] lg:gap-6 lg:[--gap:1.5rem]">
+          <span
+            className="relative col-start-1 transition-transform duration-[var(--dur-scrub)] ease-out"
+            style={{ transform: `translateX(calc(${active} * (100% + var(--gap))))` }}
+          >
+            <span
+              className="absolute inset-y-0 left-1/2 w-px origin-bottom bg-ink transition-transform duration-[var(--dur-scrub)] ease-out"
+              style={{ transform: `scaleY(${v / top})` }}
+            />
+            <span
+              className="absolute inset-0 transition-transform duration-[var(--dur-scrub)] ease-out"
+              style={{ transform: `translateY(${(1 - v / top) * 100}%)` }}
+            >
+              <span className="absolute top-0 left-1/2 size-[5px] -translate-x-1/2 -translate-y-1/2 bg-ink" />
+            </span>
+          </span>
         </span>
       </div>
-      <div className="mt-3 grid grid-cols-5 gap-3 sm:gap-6 text-center text-sm sm:text-base text-ink-2 tabular-nums">
+      <div className="mt-3 grid grid-cols-5 gap-3 text-center text-small lg:gap-6">
         {vacancy.map(([y], i) => (
-          <span key={y} className={`transition-colors duration-150 ${i === active ? "text-accent font-semibold" : ""}`}>
+          <span
+            key={y}
+            className={`transition-colors duration-[var(--dur-hover)] ease-out ${i === last ? "text-lamp-ink" : i === active ? "text-ink" : "text-ink-2"} ${
+              i === active ? "underline decoration-1 underline-offset-[0.25em]" : ""
+            }`}
+          >
             {y}
           </span>
         ))}

@@ -1,449 +1,202 @@
 @import "tailwindcss";
 
+/* Only two font files exist in the repo:
+   - AvenirLTStd-Light.otf     = Avenir LT Std 35 Light (Avenir, 1988), weight 300.
+     Features: kern, liga, frac, sups, ordn. NO small caps.
+   - AvenirNextLTProDemi.otf   = Avenir Next LT Pro Demi, weight 600.
+     Features: kern, liga, smcp, c2sc, onum, case, frac, sups, ordn.
+   Both fonts have TABULAR LINING figures by default (every digit has the same advance),
+   so `tabular-nums` is a no-op; do not use it.
+   Neither font has U+2009 (thin space) or arrows (U+2190-21FF); do not type them.
+   Both fonts have µ (U+00B5), × (U+00D7), °, É, nbsp. */
 @font-face {
-  font-family: "Avenir Next";
+  font-family: "Avenir";
   font-weight: 300;
+  font-style: normal;
   font-display: swap;
   src: url("/fonts/AvenirLTStd-Light.otf") format("opentype");
 }
-
 @font-face {
-  font-family: "Avenir Next";
+  font-family: "Avenir";
   font-weight: 600;
+  font-style: normal;
   font-display: swap;
   src: url("/fonts/AvenirNextLTProDemi.otf") format("opentype");
 }
 
 @theme {
-  --font-sans: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Reset every default namespace this design does not use. */
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --container-*: initial;
 
-  /* paper: paraffin wax. accent: hematoxylin. */
-  --color-paper: #f7f6f2;
-  --color-ink: #17161a;
-  --color-ink-2: rgb(23 22 26 / 0.7);
-  --color-rule: #d8d5cc;
-  --color-accent: #4a2d7a;
-  /* text on the accent and ink fields, tinted from the field */
-  /* tints of hematoxylin: panels on paper, text on the dark field */
-  --color-tint: #e9e3f2;
-  --color-tint-2: #d6cbe8;
-  --color-deep: #1b1426;
+  /* Colour. Seven tokens; nothing else in UI code. Contrast is measured on paper. */
+  --color-paper: #f3f4f3;    /* ground. OKLCH L0.966 C0.002 h146 */
+  --color-white: #ffffff;    /* inside the detail plate only (transmitted light) */
+  --color-ink: #141617;      /* text, marks, rules that carry data. 16.46:1. Also the one dark ground. */
+  --color-ink-2: #55595c;    /* second tone: captions, sources, secondary text, hatch, link underline. 6.41:1 */
+  --color-rule: #c9cccc;     /* row hairlines between records. 1.47:1 (structural only, never data) */
+  --color-lamp: #a06a12;     /* SIGNAL, for marks and fills only. 4.17:1 (>=3:1 for marks) */
+  --color-lamp-ink: #8a5a0c; /* SIGNAL as text. 5.37:1 */
+  /* On the dark ground (ink), text is paper: 16.46:1. No other colour on dark. */
 
-  /* The rest of the stain cabinet. H&E gives the purple and the pink; hematoxylin also runs
-     blue; Masson's trichrome adds a collagen blue-green; DAB, the brown of
-     immunohistochemistry, adds a warm amber. Accents, fields and blooms only. */
-  --color-eosin: #c984aa;
-  --color-eosin-deep: #9e3d6c;
-  --color-eosin-tint: #f7e5ed;
-  --color-nuclear: #31408f;
-  --color-nuclear-tint: #e6e9f7;
-  --color-collagen: #2c7d84;
-  --color-collagen-tint: #dff0ef;
-  --color-dab: #b0692c;
-  --color-dab-tint: #f6ecdf;
-}
+  /* Type */
+  --font-sans: "Avenir", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --font-weight-light: 300; /* body text, leads. Never below 20px. */
+  --font-weight-demi: 600;  /* display, headings, names, labels, all text under 20px */
 
-@layer components {
-  .wrap {
-    width: 100%;
-    max-width: 77rem;
-    margin-inline: auto;
-    padding-inline: clamp(1.5rem, 5vw, 2.5rem);
+  --text-small: 0.9375rem;           /* 15px, Demi: sources, chart labels, fine print */
+  --text-small--line-height: 1.45;
+  --text-small--font-weight: 600;
+  --text-label: 1rem;                /* 16px, Demi, set with .label (real small caps) */
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 600;
+  --text-body: 1.25rem;              /* 20px, Light: every paragraph */
+  --text-body--line-height: 1.55;
+  --text-body--font-weight: 300;
+  --text-lead: 1.625rem;             /* 26px, Light: leads, approach paragraph, stage notes */
+  --text-lead--line-height: 1.42;
+  --text-lead--font-weight: 300;
+  --text-lead-sm: 1.375rem;          /* 22px, Light: the lead on phones */
+  --text-lead-sm--line-height: 1.45;
+  --text-lead-sm--font-weight: 300;
+  --text-h3: 1.625rem;               /* 26px, Demi: names, stage names, FAQ questions */
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.005em;
+  --text-h3--font-weight: 600;
+  --text-h2-sm: 2.25rem;             /* 36px, Demi: sub-figure H2; every H2 on phones */
+  --text-h2-sm--line-height: 1.1;
+  --text-h2-sm--letter-spacing: -0.012em;
+  --text-h2-sm--font-weight: 600;
+  --text-h2: 3rem;                   /* 48px, Demi: section H2 from lg up */
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
+  --text-display-sm: 2.75rem;        /* 44px, Demi: display on phones */
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.018em;
+  --text-display-sm--font-weight: 600;
+  --text-display: 5.25rem;           /* 84px, Demi: H1s, approach H2, the contact email */
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.022em;
+  --text-display--font-weight: 600;
+  --text-figure-sm: 4.5rem;          /* 72px: 2.1M and 4 µm on phones */
+  --text-figure-sm--line-height: 1;
+  --text-figure-sm--letter-spacing: -0.03em;
+  --text-figure-sm--font-weight: 600;
+  --text-figure: 7rem;               /* 112px: 2.1M and 4 µm from lg up. Only these two figures. */
+  --text-figure--line-height: 0.95;
+  --text-figure--letter-spacing: -0.035em;
+  --text-figure--font-weight: 600;
+
+  /* Layout */
+  --container-content: 80rem;  /* 1280px content width */
+  --container-measure: 42.5rem; /* 680px: body paragraphs (about 34em at 20px) */
+  --container-lead: 40rem;     /* 640px: leads at 26px */
+  --spacing-gutter: 1.5rem;    /* 24px (16px on phones, see .grid12) */
+  --spacing-section: 5rem;     /* 80px: each section's block padding, so 160px between sections */
+  --spacing-section-sm: 3rem;  /* 48px on phones, so 96px between sections */
+  --spacing-beat: 12rem;       /* 192px: the approach dark beat, top and bottom */
+  --spacing-beat-sm: 7.5rem;   /* 120px on phones */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --animate-develop: develop 480ms cubic-bezier(0.2, 0, 0, 1) 80ms both;
+  @keyframes develop {
+    from { opacity: 0.35; } /* never blank on the first frame (KR-15) */
+    to { opacity: 1; }
   }
 }
 
-html {
-  scroll-behavior: smooth;
-  scrollbar-color: var(--color-ink-2) var(--color-paper);
+:root {
+  --dur-press: 120ms;  /* scale 0.96 on pointer-down */
+  --dur-hover: 160ms;  /* colour, underline colour */
+  --dur-state: 220ms;  /* selection underline, rail fill, readout swap */
+  --dur-scrub: 120ms;  /* vacancy hairline, 4 µm line */
+  --pad: 1rem;         /* page side padding: 16px below 640px */
 }
+@media (min-width: 640px) { :root { --pad: 2rem; } }
+
+html { scroll-padding-top: 5rem; text-size-adjust: 100%; }
+@media (max-width: 767px) { html { scroll-padding-top: 1rem; } } /* the nav is not sticky on phones */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
-  background: var(--page-bg, var(--color-paper));
-  transition: background-color 0.9s ease;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 300;
-  -webkit-font-smoothing: antialiased;
-  caret-color: var(--color-accent);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  font-synthesis: none;
+  font-kerning: normal;
+  -webkit-font-smoothing: auto; /* keeps the Light weight from thinning on paper */
+}
+.on-dark { background: var(--color-ink); color: var(--color-paper); -webkit-font-smoothing: antialiased; }
+
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+strong, b { font-weight: 600; }
+
+::selection { background: var(--color-ink); color: var(--color-paper); }
+.on-dark ::selection { background: var(--color-paper); color: var(--color-ink); }
+
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-paper); }
+
+@layer components {
+  .wrap { width: 100%; max-width: calc(var(--container-content) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+  .grid12 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1rem; }
+  @media (min-width: 1024px) { .grid12 { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spacing-gutter); } }
+
+  .section { padding-block: var(--spacing-section-sm); }
+  @media (min-width: 1024px) { .section { padding-block: var(--spacing-section); } }
+
+  /* The one label style. Real small caps from the Demi font. Never text-transform. */
+  .label { font-size: var(--text-label); line-height: 1.3; font-weight: 600; letter-spacing: 0.06em;
+           font-variant-caps: all-small-caps; color: var(--color-ink-2); }
+
+  /* Body links */
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+          text-decoration-color: var(--color-ink-2);
+          transition: text-decoration-color var(--dur-hover) var(--ease-out); }
+  .link:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+  /* Press feedback on real buttons only (stage buttons, scale buttons) */
+  .press { transition: transform var(--dur-press) var(--ease-out); }
+  .press:active { transform: scale(0.96); }
+
+  /* Chart context mark: an outlined, hatched bar. The focus mark is a solid fill. */
+  .hatch { background: repeating-linear-gradient(135deg, var(--color-ink-2) 0 1px, transparent 1px 6px);
+           outline: 1px solid var(--color-ink-2); outline-offset: -1px; }
+  .hatch-on { background: repeating-linear-gradient(135deg, var(--color-ink-2) 0 1px, transparent 1px 3px); }
 }
 
-h3, strong, b {
-  font-weight: 600;
-}
-
-h1, h2, h3 {
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
-a {
-  text-underline-offset: 0.2em;
-}
-
-::selection {
-  background: var(--color-accent);
-  color: var(--color-paper);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-.on-deep :focus-visible {
-  outline-color: var(--color-tint);
-}
-
-.on-deep ::selection {
-  background: var(--color-tint);
-  color: var(--color-deep);
-}
-
-.display {
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 1.4rem;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s ease-out;
-}
-
-/* Press feedback: buttons answer on pointer-down. */
-.press {
-  transition: transform 0.1s ease-out;
-}
-
-.pill:active,
-.press:active {
-  transform: scale(0.96);
-}
+/* The marker on a dated list's rail (the slide timeline, news): one size, and Today a size up in lamp.
+   Rows are py-4, so this top puts the mark on the first line's x-height. */
+.tick { position: absolute; left: -4px; top: 1.8125rem; width: 7px; height: 7px; background: var(--color-ink); }
+.tick-now { left: -5px; top: 1.75rem; width: 9px; height: 9px; background: var(--color-lamp); }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  *, *::before, *::after { animation: none !important; transition-duration: 0ms !important; }
 }
 
-/* Motion. Only active once the script has run and the visitor allows motion. */
-.js-motion [data-reveal] {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--delay, 0s);
-}
-
-.js-motion [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* The pipeline: the line draws across, each step lands in turn, the manual one keeps pulsing. */
-.js-motion .flow-line {
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
-}
-
-.js-motion .is-in .flow-line {
-  transform: scaleX(1);
-}
-
-.js-motion .flow-step {
-  opacity: 0;
-  transform: translateY(0.5rem);
-  transition:
-    opacity 0.6s ease-out,
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(0.3s + var(--i) * 0.28s);
-}
-
-.js-motion .is-in .flow-step {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .flow-pulse {
-    animation: flow-pulse 2.4s ease-out infinite;
-  }
-}
-
-@keyframes flow-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(74, 45, 122, 0.45);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 1.1rem rgba(74, 45, 122, 0);
-  }
-}
-
-.hero-in {
-  animation: hero-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-in {
-    animation: none;
-  }
-}
-
-/* Charts: bars grow from the baseline, labels follow, the timeline lands step by step. */
-.js-motion .bar {
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(0.15s + var(--i) * 0.14s);
-}
-
-.js-motion .is-in .bar {
-  transform: scaleY(1);
-}
-
-.js-motion .bar-label,
-.js-motion .tl-step {
-  opacity: 0;
-  transition: opacity 0.6s ease-out;
-  transition-delay: calc(0.7s + var(--i) * 0.14s);
-}
-
-.js-motion .tl-step {
-  transition-delay: calc(0.3s + var(--i) * 0.35s);
-}
-
-.js-motion .is-in .bar-label,
-.js-motion .is-in .tl-step {
-  opacity: 1;
-}
-
-/* The sword on the About page draws itself, stroke by stroke. */
-.js-motion .blade {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
-}
-
-.js-motion .is-in .blade {
-  stroke-dashoffset: 0;
-}
-
-/* The thickness scale reuses the growing bars; its labels fade in after them. */
-.js-motion .vbar-label {
-  opacity: 0;
-  transition: opacity 0.6s ease-out;
-  transition-delay: calc(0.8s + var(--i) * 0.14s);
-}
-
-.js-motion .is-in .vbar-label {
-  opacity: 1;
-}
-
-/* Registration rules draw across from the left as they scroll in. */
-.js-motion .reg {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.js-motion .reg.is-in {
-  clip-path: inset(-12px -12px -12px -12px);
-}
-
-/* Headlines arrive line by line from behind a mask. Words are wrapped by the motion script;
-   each carries the index of its line. */
-.ln {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-
-.ln-i {
-  display: inline-block;
-}
-
-.js-motion .ln-i {
-  transform: translateY(108%);
-  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--l, 0) * 0.09s + var(--lines-delay, 0s));
-}
-
-.js-motion .lines-in .ln-i {
-  transform: none;
-}
-
-/* Hairlines at the edges of the page column on wide screens, behind everything. */
-.frame-lines {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.frame-lines > div {
-  height: 100%;
-  border-inline: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent);
-}
-
-/* Interactive charts. */
-.gauge {
-  background-image:
-    linear-gradient(to top, var(--tick) 0 1px, transparent 1px),
-    linear-gradient(to top, var(--tick) 0 1px, transparent 1px);
-  background-repeat: repeat-y, repeat-y;
-  background-position: right bottom, right bottom;
-}
-
-.scrub-line {
-  transition: left 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
-}
-
-.panel-in {
-  animation: panel-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.25rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scrub-line {
-    transition: none;
-  }
-  .panel-in {
-    animation: none;
-  }
-}
-
-/* Stain blooms: soft fields of colour that drift slowly behind a section. */
-.blooms {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.blooms > span {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(var(--blur, 70px));
-  opacity: var(--o, 0.55);
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .blooms > span {
-    animation: drift var(--t, 22s) ease-in-out infinite alternate;
-    animation-delay: var(--d, 0s);
-  }
-}
-
-@keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(var(--dx, 6%), var(--dy, -5%), 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(calc(var(--dx, 6%) * -0.6), calc(var(--dy, -5%) * -0.8), 0) scale(0.94);
-  }
-}
-
-/* Scroll-linked depth. The motion script sets --p from 0 to 1; without it everything sits flat. */
-.tilt-in {
-  transform: perspective(1600px) rotateX(calc((1 - var(--p, 1)) * 24deg)) scale(calc(0.9 + var(--p, 1) * 0.1));
-  transform-origin: 50% 100%;
-}
-
-.js-motion .rise {
-  opacity: 0;
-  transform: perspective(1200px) rotateX(16deg) translateY(3rem);
-  transform-origin: 50% 100%;
-  transition:
-    opacity 0.9s ease-out,
-    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--delay, 0s);
-}
-
-.js-motion .is-in .rise,
-.js-motion .rise.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-.lift {
-  transition:
-    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 28px 50px -30px rgba(27, 20, 38, 0.45);
-}
-
-/* News ticker: one line that keeps moving; it stops under the pointer and for reduced motion. */
-.ticker {
-  display: flex;
-  width: max-content;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ticker {
-    animation: ticker 48s linear infinite;
-  }
-  .ticker-wrap:hover .ticker {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* The approach field: the colour turns and swells as the page scrolls past; the words rise. */
-.approach-field {
-  transform: scale(calc(1 + var(--p, 0.5) * 0.35)) rotate(calc(var(--p, 0.5) * 40deg - 20deg));
-}
-
-.approach-copy {
-  transform: translateY(calc((0.5 - var(--p, 0.5)) * 6rem));
-}
-
-[data-progress="pin"] .approach-field,
-[data-progress="pin"] .approach-copy {
-  transition: transform 0.15s linear;
+/* Journey pin (spec 5.2). CSS sets the height before paint, so nothing jumps; workflow.tsx reads the same query.
+   The scene keeps its own height and holds while the tail scrolls past: six stops of 15vh each,
+   then it lets go at the last stop. Only on lg and a tall enough screen, where the whole scene fits. */
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .js .pin-box { position: sticky; top: 4rem; padding-top: 2rem; }
+  .js .pin-tail { height: 90vh; }
 }

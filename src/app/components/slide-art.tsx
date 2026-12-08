@@ -1,159 +1,96 @@
-"use client";
+// The hero figure: a stained tissue section on a glass slide, and a detail plate taken from a
+// small square on it, joined by two leader lines. The drawings are made offline by
+// `npm run art` (scripts/art/) and served as static SVGs; nothing here runs in the browser.
+import art from "../art.json";
 
-import { useEffect, useRef } from "react";
+// Design boxes per breakpoint, in design units; the slide is 75 x 25 mm, `slide` units wide.
+// Below lg the plate sits under the slide; on lg it stands beside it, so the whole figure fits the
+// first screen, and the leader lines run sideways to the plate's left corners.
+const boxes = {
+  sm: { w: 358, h: 501, slide: 358, plate: { x: 0, y: 143.3, s: 358 }, min: 6, show: "sm:hidden", side: false },
+  md: { w: 1000, h: 861, slide: 1000, plate: { x: 520, y: 381.3, s: 480 }, min: 8, show: "hidden sm:block lg:hidden", side: false },
+  lg: { w: 1280, h: 420, slide: 820, plate: { x: 860, y: 0, s: 420 }, min: 8, show: "hidden lg:block", side: true },
+};
 
-// A drawing of a stained tissue section on a glass slide, built from dots.
-// It is an illustration made in code, not a photograph or a scan.
-
-function rng(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+function Leaders({ box }: { box: (typeof boxes)[keyof typeof boxes] }) {
+  const k = box.slide / 75; // design units per mm
+  const size = Math.max(box.min, art.source.size * k);
+  const cx = (art.source.x + art.source.size / 2) * k;
+  const cy = (art.source.y + art.source.size / 2) * k;
+  const x0 = cx - size / 2, y0 = cy - size / 2, y1 = cy + size / 2, x1 = cx + size / 2;
+  const { x, y, s } = box.plate;
+  return (
+    <svg
+      viewBox={`0 0 ${box.w} ${box.h}`}
+      preserveAspectRatio="none"
+      className={`pointer-events-none absolute inset-0 h-full w-full ${box.show}`}
+    >
+      {box.side ? (
+        <>
+          <line x1={x1} y1={y0} x2={x} y2={y} className="stroke-ink-2" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line x1={x1} y1={y1} x2={x} y2={y + s} className="stroke-ink-2" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        </>
+      ) : (
+        <>
+          <line x1={x0} y1={y1} x2={x} y2={y} className="stroke-ink-2" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line x1={x1} y1={y1} x2={x + s} y2={y} className="stroke-ink-2" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        </>
+      )}
+      <rect x={x0} y={y0} width={size} height={size} fill="none" className="stroke-ink" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
 }
 
-type Dot = { x: number; y: number; r: number; c: string; a: number };
-
-function build(w: number, h: number): Dot[] {
-  const rand = rng(20261202);
-  const cx = w * 0.5;
-  const cy = h * 0.5;
-  const rx = w * 0.4;
-  const ry = h * 0.36;
-
-  // An irregular outline: a few harmonics around an ellipse.
-  const harm = [2, 3, 5, 7, 11].map((k) => ({ k, amp: (rand() * 0.16) / Math.sqrt(k), ph: rand() * Math.PI * 2 }));
-  const edge = (ang: number) => 1 + harm.reduce((s, m) => s + m.amp * Math.sin(m.k * ang + m.ph), 0);
-
-  // Open spaces in the tissue, each ringed by denser cells.
-  const lumens = Array.from({ length: 26 }, () => {
-    const ang = rand() * Math.PI * 2;
-    const d = Math.sqrt(rand()) * 0.82;
-    return { x: cx + Math.cos(ang) * rx * d, y: cy + Math.sin(ang) * ry * d, r: h * (0.025 + rand() * 0.07) };
-  });
-
-  const dots: Dot[] = [];
-  const count = Math.round(Math.min(15000, (w * h) / 26));
-  let guard = 0;
-  while (dots.length < count && guard++ < count * 8) {
-    const x = cx + (rand() * 2 - 1) * rx * 1.25;
-    const y = cy + (rand() * 2 - 1) * ry * 1.25;
-    const dx = (x - cx) / rx;
-    const dy = (y - cy) / ry;
-    const dist = Math.hypot(dx, dy);
-    const lim = edge(Math.atan2(dy, dx));
-    if (dist > lim) continue;
-
-    let near = Infinity;
-    for (const l of lumens) {
-      const q = Math.hypot(x - l.x, y - l.y) / l.r;
-      if (q < near) near = q;
-    }
-    if (near < 1) continue; // inside an open space
-    const ring = near < 1.45; // the dense band around it
-    const rim = dist > lim * 0.93;
-    if (!ring && !rim && rand() < 0.42) continue;
-
-    const nucleus = ring || rim ? rand() < 0.8 : rand() < 0.34;
-    dots.push(
-      nucleus
-        ? { x, y, r: 0.7 + rand() * 1.15, c: "74,45,122", a: 0.5 + rand() * 0.5 }
-        : { x, y, r: 1.3 + rand() * 2.4, c: "201,132,170", a: 0.1 + rand() * 0.2 },
-    );
-  }
-  // Laid down from left to right, the way the drawing appears.
-  dots.sort((p, q) => p.x - q.x);
-  return dots;
-}
+// µm stays lowercase: small caps would turn the m into a capital-looking M (micromolar).
+const um = <span className="[font-variant-caps:normal]">&micro;m</span>;
 
 export default function SlideArt() {
-  const ref = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
-    let lastW = 0;
-
-    const run = (animate: boolean) => {
-      cancelAnimationFrame(raf);
-      const box = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(box.width * dpr);
-      canvas.height = Math.round(box.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, box.width, box.height);
-      const dots = build(box.width, box.height);
-
-      const draw = (from: number, to: number) => {
-        for (let i = from; i < to; i++) {
-          const d = dots[i];
-          ctx.fillStyle = `rgba(${d.c},${d.a})`;
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      };
-
-      if (!animate) {
-        draw(0, dots.length);
-        return;
-      }
-      const start = performance.now();
-      const length = 2400;
-      let done = 0;
-      const tick = (now: number) => {
-        const t = Math.max(0, Math.min(1, (now - start) / length));
-        const eased = 1 - Math.pow(1 - t, 3);
-        const upto = Math.round(eased * dots.length);
-        draw(done, upto);
-        done = upto;
-        if (t < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    };
-
-    run(!still);
-    lastW = canvas.getBoundingClientRect().width;
-    const ro = new ResizeObserver(() => {
-      const w = canvas.getBoundingClientRect().width;
-      if (Math.abs(w - lastW) < 2) return;
-      lastW = w;
-      run(false);
-    });
-    ro.observe(canvas);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-    };
-  }, []);
-
   return (
-    <div
-      role="img"
-      aria-label="Illustration of a stained tissue section on a glass microscope slide"
-      className="flex aspect-[4/3] sm:aspect-[3/1] overflow-hidden rounded-[1.75rem] border border-ink/25 bg-white/60 shadow-[0_30px_60px_-30px_rgba(74,45,122,0.35)]"
-    >
-      <div className="hidden sm:flex w-[17%] shrink-0 flex-col justify-between border-r border-ink/15 bg-tint/70 p-4 lg:p-6 font-semibold text-[0.6875rem] lg:text-xs leading-relaxed text-ink-2">
-        <span>
-          KASKARAA
-          <br />
-          INSTRUMENTS
-        </span>
-        <span>
-          H&amp;E
-          <br />
-          4 &micro;m
-        </span>
+    <figure className="relative">
+      <div
+        role="img"
+        aria-label="Illustration of a stained tissue section on a glass microscope slide"
+        className="relative aspect-[358/501] w-full sm:aspect-[1000/861] lg:aspect-[1280/420]"
+      >
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 aspect-[3/1] lg:right-auto lg:w-[64.0625%]">
+          <picture>
+            <source media="(min-width: 1024px)" srcSet="/art/specimen-1280.svg" />
+            <source media="(min-width: 640px)" srcSet="/art/specimen-720.svg" />
+            <img src="/art/specimen-390.svg" alt="" width={1280} height={427} fetchPriority="high" className="block h-auto w-full animate-develop" />
+          </picture>
+          {/* The frosted end of the slide, written on as a lab would. */}
+          <div className="absolute inset-y-[6%] left-[2%] hidden w-[22%] flex-col justify-between text-ink sm:flex">
+            <span className="label block text-ink">
+              KASKARAA
+              <br />
+              INSTRUMENTS
+            </span>
+            <span className="label block text-ink">
+              H&amp;E
+              <br />4 {um}
+            </span>
+          </div>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="absolute top-[28.603%] left-0 aspect-square w-full border border-ink bg-white sm:top-[44.286%] sm:left-[52%] sm:w-[48%] lg:top-0 lg:left-[67.1875%] lg:w-[32.8125%]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- a static SVG drawing */}
+          <img src="/art/detail.svg" alt="" width={302} height={302} className="block h-full w-full animate-develop" />
+        </div>
+
+        <div aria-hidden="true">
+          <Leaders box={boxes.sm} />
+          <Leaders box={boxes.md} />
+          <Leaders box={boxes.lg} />
+        </div>
       </div>
-      <canvas ref={ref} className="h-full w-full min-w-0 flex-1" />
-    </div>
+
+      <figcaption className="mt-4 sm:absolute sm:top-[40.57%] sm:left-0 sm:mt-0 sm:w-[48%] lg:top-auto lg:bottom-0 lg:w-[60%]">
+        <span className="label block">FIG. 1 &nbsp;H&amp;E TISSUE SECTION ON A GLASS SLIDE,<span className="whitespace-nowrap"> 4 {um}.</span></span>
+        <span className="label block">MONTR&Eacute;AL &nbsp;45.50&deg; N &nbsp;73.57&deg; W</span>
+      </figcaption>
+    </figure>
   );
 }
