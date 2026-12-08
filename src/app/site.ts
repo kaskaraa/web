@@ -7,6 +7,14 @@ export const SUMMARY =
 export const DESCRIPTION =
   "Kaskaraa Instruments is a Montreal company, founded in 2025, building laboratory instruments that automate manual slide preparation in histology and pathology labs.";
 
+// A page that sets its own openGraph replaces the site-wide one, image included: spread this in.
+export const OG_BASE = {
+  siteName: COMPANY,
+  type: "website" as const,
+  locale: "en_CA",
+  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${COMPANY}: ${TAGLINE}` }],
+};
+
 export const CONTACT_EMAIL = "info@kaskaraa.com"; // alias to the four founders
 export const LINKEDIN_URL = "https://www.linkedin.com/company/106752688";
 
