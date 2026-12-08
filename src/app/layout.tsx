@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import JsonLd from "./components/jsonld";
-import { COMPANY, CONTACT_EMAIL, DESCRIPTION, LINKEDIN_URL, SITE_URL, TAGLINE, team } from "./site";
+import { COMPANY, CONTACT_EMAIL, DESCRIPTION, LINKEDIN_URL, OG_BASE, SITE_URL, TAGLINE, team } from "./site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,12 +27,10 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   openGraph: {
+    ...OG_BASE,
     title: `${COMPANY}: ${TAGLINE}`,
     description: DESCRIPTION,
     url: SITE_URL,
-    siteName: COMPANY,
-    type: "website",
-    locale: "en_CA",
   },
   twitter: {
     card: "summary_large_image",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "../components/jsonld";
 import EmailLink from "../components/email-link";
 import Scale from "../components/scale";
-import { COMPANY, SITE_URL, faq } from "../site";
+import { COMPANY, OG_BASE, SITE_URL, faq } from "../site";
 
 const description =
   "Plain facts about Kaskaraa Instruments: what the company does, where it is based, who founded it, its stage and how to get in touch.";
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "About",
   description,
   alternates: { canonical: "/about" },
-  openGraph: { title: `About | ${COMPANY}`, description, url: `${SITE_URL}/about` },
+  openGraph: { ...OG_BASE, title: `About | ${COMPANY}`, description, url: `${SITE_URL}/about` },
 };
 
 const faqData = {
