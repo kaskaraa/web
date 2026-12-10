@@ -22,7 +22,7 @@ Test for any change: does this section still look like an atlas page (one ink, r
 - On the dark ground the text is `paper`; no other colour is used there.
 - **The accent is used in exactly four places**: the 2024 vacancy bar and its value; "Today" in "The slide got left behind" (marker and year); "Slide preparation" in the journey (name and selection underline); the 4 µm "Tissue section" bar on /about (bar, value, name, readout). Anything else in the accent is a bug, including focus, selection, hover, links and borders. Emphasis in charts is also carried by form (solid against hatched), so colour is never the only cue.
 - Specimen colours (hematoxylin, eosin, red cells) live only in `scripts/art/specimen.mjs` and the generated SVGs.
-- Hex values outside `globals.css` are allowed only in `opengraph-image.tsx` (it cannot read CSS): ground `#4a2d7a` (the accent; the share image is outside the pages, so it does not count against the four uses), all text `#f3f4f3` (9.3:1).
+- Hex values outside `globals.css` are allowed only in `opengraph-image.tsx` (it cannot read CSS): ground `#4a2d7a` (the accent; the share image is outside the pages, so it does not count against the four uses), all text `#f3f4f3` (9.78:1).
 - No dark mode.
 
 ## Type
@@ -64,7 +64,7 @@ Rules: no AI-generated images, no product renders, no 3D objects in the hero, no
 ## Charts
 
 - Bars are square-topped, sit on a 1px ink baseline, and carry their values at the caps; no y-axis, no gridlines, no tooltips.
-- Context bars are `.hatch` (135°, 6px pitch, ink-2 outline); the picked or scrubbed bar gets `.hatch-on` (3px pitch); the focus bar is solid accent. These two hatch patterns are the only gradients allowed. Outside charts `.hatch` appears once, as the 8px band that opens the footer (Dec 2026, on team feedback): same angle and pitch, never carrying data.
+- Context bars are `.hatch` (135°, 6px pitch, ink-2 outline); the picked or scrubbed bar gets `.hatch-on` (3px pitch); the focus bar is solid accent. These two hatch patterns are the only gradients allowed. Outside charts `.hatch` appears once, as the 8px band that opens the footer (2026-12-10, on team feedback): same angle, pitch and outline, never carrying data.
 - **Vacancy** (home): scrubbable by hover, drag (pointer capture, `touch-pan-y`) or arrows/Home/End; a 1px ink hairline runs from the baseline to the active bar's cap with a 5px square at the cap, so it never crosses a value label; it moves by transform only and stays visible on 2024, where it runs up through the solid bar. The readout above is `aria-live`. Pointer leave returns to 2024. No screen-reader table (its column heads would be new copy); the slider's `aria-valuetext` carries each value.
 - **2.1M**: plain type, figure, sentence, source.
 - **The slide got left behind**: a dated log on a 1px ink-2 rule with square markers; Today is the accent one.
@@ -100,7 +100,7 @@ The complete inventory. Nothing else moves, nothing waits for scroll to appear, 
 
 ## Forbidden (grep before shipping)
 
-`rounded-*`, `shadow-*`, `blur`, `backdrop-*`, `bg-gradient-*`/`bg-linear-*`, `uppercase`, `italic`, `font-mono`, `tabular-nums`, `font-light` under 20px, `!` important modifiers; any hex or `rgb()` in `src/` outside `globals.css` and `opengraph-image.tsx`; `data-reveal`, `data-parallax`, `data-progress`, `data-count`, `data-tone`; icons, emoji, arrows, registration marks, frame lines, coloured stripes, tinted panels, a second dark section, a scrim on a photo, any infinite animation, new micro-copy.
+`rounded-*`, `shadow-*`, `blur`, `backdrop-*`, `bg-gradient-*`/`bg-linear-*`, `uppercase`, `italic`, `font-mono`, `tabular-nums`, `font-light` under 20px, `!` important modifiers; any hex or `rgb()` in `src/` outside `globals.css` and `opengraph-image.tsx`; `data-reveal`, `data-parallax`, `data-progress`, `data-count`, `data-tone`; icons, emoji, arrows, registration marks, frame lines, coloured stripes (the grey footer hatch band excepted, see Charts), tinted panels, a second dark section, a scrim on a photo, any infinite animation, new micro-copy.
 
 ## Owner decisions (history)
 
