@@ -1,4 +1,4 @@
-// One place for site-wide facts. Items marked "confirm" are placeholders.
+// One place for site-wide facts: pages, structured data and /llms.txt read from here.
 export const SITE_URL = "https://kaskaraa.com";
 export const COMPANY = "Kaskaraa Instruments";
 export const TAGLINE = "Modernizing histology labs with automation and AI.";
@@ -13,6 +13,15 @@ export const OG_BASE = {
   type: "website" as const,
   locale: "en_CA",
   images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${COMPANY}: ${TAGLINE}` }],
+};
+
+export const TWITTER_BASE = {
+  card: "summary_large_image" as const,
+  images: ["/opengraph-image"],
+};
+
+export const ALTERNATE_TYPES = {
+  "text/plain": `${SITE_URL}/llms.txt`,
 };
 
 export const CONTACT_EMAIL = "info@kaskaraa.com"; // alias to the four founders
@@ -41,7 +50,7 @@ export const team = [
     role: "Founder. Hardware Development.",
     jobTitle: "Founder, Hardware",
     image: "/images/team/Raphael.png",
-    bio: "Raphael leads hardware and mechanical design. He is an aerospace engineering student at Polytechnique University who came up through competitive robotics, where he mentored young students into capable innovators.",
+    bio: "Raphael leads hardware and mechanical design. He is an aerospace engineering student at Montreal Polytechnic University who came up through competitive robotics, where he mentored young students into capable innovators.",
   },
   {
     name: "Majed Munazzit",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "../components/jsonld";
 import EmailLink from "../components/email-link";
 import Scale from "../components/scale";
-import { COMPANY, OG_BASE, SITE_URL, faq } from "../site";
+import { ALTERNATE_TYPES, COMPANY, OG_BASE, SITE_URL, TWITTER_BASE, faq } from "../site";
 
 const description =
   "Plain facts about Kaskaraa Instruments: what the company does, where it is based, who founded it, its stage and how to get in touch.";
@@ -10,8 +10,9 @@ const description =
 export const metadata: Metadata = {
   title: "About",
   description,
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about", types: ALTERNATE_TYPES },
   openGraph: { ...OG_BASE, title: `About | ${COMPANY}`, description, url: `${SITE_URL}/about` },
+  twitter: { ...TWITTER_BASE, title: `About | ${COMPANY}`, description },
 };
 
 const faqData = {

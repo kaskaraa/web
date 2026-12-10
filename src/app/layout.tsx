@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import JsonLd from "./components/jsonld";
-import { COMPANY, CONTACT_EMAIL, DESCRIPTION, LINKEDIN_URL, OG_BASE, SITE_URL, TAGLINE, team } from "./site";
+import { ALTERNATE_TYPES, COMPANY, CONTACT_EMAIL, DESCRIPTION, LINKEDIN_URL, OG_BASE, SITE_URL, TAGLINE, TWITTER_BASE, team } from "./site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,7 +25,10 @@ export const metadata: Metadata = {
     "laboratory instruments",
     "Montreal medtech startup",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: ALTERNATE_TYPES,
+  },
   openGraph: {
     ...OG_BASE,
     title: `${COMPANY}: ${TAGLINE}`,
@@ -33,11 +36,21 @@ export const metadata: Metadata = {
     url: SITE_URL,
   },
   twitter: {
-    card: "summary_large_image",
+    ...TWITTER_BASE,
     title: `${COMPANY}: ${TAGLINE}`,
     description: DESCRIPTION,
   },
-  robots: { index: true, follow: true, googleBot: { "max-snippet": -1, "max-image-preview": "large" } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#f3f4f3" };
@@ -74,6 +87,7 @@ const organization = {
         "@type": "Person",
         name: m.name,
         jobTitle: m.jobTitle,
+        description: m.bio,
         worksFor: { "@id": `${SITE_URL}/#organization` },
       })),
     },

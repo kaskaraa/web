@@ -1,4 +1,4 @@
-import { COMPANY, CONTACT_EMAIL, DESCRIPTION, LINKEDIN_URL, SITE_URL, SUMMARY, faq, team } from "../site";
+import { COMPANY, CONTACT_EMAIL, DESCRIPTION, LINKEDIN_URL, SITE_URL, SUMMARY, faq, news, team } from "../site";
 
 // A plain-text summary for AI assistants (llmstxt.org). Built from the same facts as the pages.
 export const dynamic = "force-static";
@@ -24,6 +24,10 @@ ${SUMMARY}
 ## Team
 
 ${team.map((m) => `- ${m.name}: ${m.jobTitle}. ${m.bio}`).join("\n")}
+
+## News
+
+${news.map((n) => `- ${n.date}: ${n.text}`).join("\n")}
 
 ## Questions and answers
 

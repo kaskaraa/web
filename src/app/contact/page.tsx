@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import EmailLink from "../components/email-link";
-import { COMPANY, LINKEDIN_URL, OG_BASE, SITE_URL } from "../site";
+import { ALTERNATE_TYPES, COMPANY, LINKEDIN_URL, OG_BASE, SITE_URL, TWITTER_BASE } from "../site";
 
 const description = `Contact ${COMPANY} in Montreal. Investors, laboratories and universities can reach the founders by email.`;
 
 export const metadata: Metadata = {
   title: "Contact",
   description,
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact", types: ALTERNATE_TYPES },
   openGraph: { ...OG_BASE, title: `Contact | ${COMPANY}`, description, url: `${SITE_URL}/contact` },
+  twitter: { ...TWITTER_BASE, title: `Contact | ${COMPANY}`, description },
 };
 
 export default function ContactPage() {
