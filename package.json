@@ -6,10 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "art": "node scripts/art/index.mjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "next": "^16.0.10",
     "postcss": "^8.5.3",
     "react": "^19.0.0",

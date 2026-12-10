@@ -1,152 +1,165 @@
-import Link from "next/link";
+import Workflow from "./components/workflow";
+import SlideArt from "./components/slide-art";
+import Data from "./components/data";
+import EmailLink from "./components/email-link";
 import Image from "next/image";
-
-const status: [string, string][] = [
-  ["2024", "Project began as a student research project."],
-  ["2025", "Kaskaraa Instruments incorporated in Montreal."],
-  ["2025", "Joined District 3 Innovation Centre at Concordia University."],
-  ["2025", "Profiled in La Presse."],
-  ["2025", "Partnered with ThinkSci Outreach on STEM programming in Montreal and Ottawa."],
-  ["Now", "Prototype in development. Weekly conversations with pathology labs and university groups."],
-  ["Next", "A prototype we can put on a lab bench in front of a histotechnologist."],
-];
-
-const asks = [
-  {
-    who: "Pathology laboratories",
-    text: "If you run or work in a histology lab, we would like an hour of your time. We need to understand your workflow now, and we will need pilot sites later.",
-  },
-  {
-    who: "Universities and students",
-    text: "We collaborate with university labs and take on student researchers in mechatronics, computer vision, and pathology.",
-  },
-  {
-    who: "Investors",
-    text: "We are raising a pre-seed round. Deck on request.",
-  },
-];
-
-const team = [
-  ["Nathan Aruna", "Founder, research and development. Electrical engineering student."],
-  ["Domenico Valentino", "Co-founder, software. Software engineering student."],
-  ["Raphael Ethier", "Co-founder, hardware. Aerospace engineering student."],
-  ["Majed Munazzit", "Co-founder, business and clinical. Ten years in pathology lab operations."],
-];
-
-function Section({ id, label, children }: { id?: string; label: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="border-t border-rule py-12 sm:py-16 grid gap-5 md:grid-cols-[11rem_1fr]">
-      <h2 className="font-mono font-light text-xs uppercase tracking-[0.15em] text-ink-2 pt-1.5">{label}</h2>
-      <div className="max-w-2xl space-y-5 text-[1.0625rem] leading-relaxed">{children}</div>
-    </section>
-  );
-}
+import { affiliations, news, team } from "./site";
 
 export default function Home() {
+  const partners = affiliations.filter((a) => a.confirmed);
   return (
     <>
-      <section className="py-20 sm:py-28 max-w-3xl">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
-          We are automating tissue sectioning.
-        </h1>
-        <p className="mt-8 text-lg sm:text-xl leading-relaxed max-w-2xl">
-          Kaskaraa Instruments is a Montreal company founded in 2025. We are building an
-          instrument that cuts tissue blocks into sections for diagnosis, the one step in the
-          histology lab still done entirely by hand. The device is in prototype.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-block mt-10 border border-ink px-6 py-3 text-sm hover:bg-ink hover:text-paper transition-colors"
-        >
-          Work with us
-        </Link>
+      <section id="top" className="wrap pt-8 pb-12 lg:pt-22 lg:pb-20">
+        <div className="grid12">
+          <h1 className="col-span-4 text-display-sm lg:col-[1/13] lg:text-display">
+            Modernizing Histology Labs <span className="lg:block">with Automation and AI</span>
+          </h1>
+        </div>
+        <div className="mt-8 lg:mt-14">
+          <SlideArt />
+        </div>
       </section>
 
-      <Section id="problem" label="The problem">
-        <p>
-          Nearly every cancer diagnosis passes through a histology lab. Tissue is embedded in
-          paraffin, cut into sections a few microns thick, mounted on glass, stained, and read
-          under a microscope. The cutting is done by a technologist at a rotary microtome, one
-          block at a time, on a design that has not fundamentally changed since the 1880s.
-        </p>
-        <dl className="grid grid-cols-2 gap-8 py-4">
-          <div>
-            <dt className="font-mono text-4xl sm:text-5xl text-accent">2.04M</dt>
-            <dd className="mt-2 text-sm">new cancer cases projected in the United States in 2025</dd>
-            <dd className="text-xs text-ink-2">American Cancer Society</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-4xl sm:text-5xl text-accent">20.5%</dt>
-            <dd className="mt-2 text-sm">vacancy rate in histology laboratories</dd>
-            <dd className="text-xs text-ink-2">ASCP 2024 Vacancy Survey</dd>
-          </div>
-        </dl>
-        <p>
-          Case volume is rising while the people who cut the blocks retire faster than they are
-          replaced. Labs cover the gap with overtime and send-outs, turnaround gets longer, and
-          somewhere a patient is waiting on the result.
-        </p>
-      </Section>
+      <section id="journey" className="section">
+        <Workflow>
+          <h2 className="text-h2-sm lg:text-h2">From patient to diagnosis</h2>
+          <p className="mt-6 max-w-measure">
+            Nearly every cancer diagnosis passes through a histology lab. Before a pathologist can
+            make a diagnosis, each tissue sample moves through a chain of stages, carried out by
+            skilled medical technologists.
+          </p>
+        </Workflow>
+      </section>
 
-      <Section id="status" label="Where we are">
-        <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 text-base">
-          {status.map(([date, note]) => (
-            <div key={date + note} className="contents">
-              <dt className="font-mono text-sm text-ink-2 pt-0.5">{date}</dt>
-              <dd>{note}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
+      <section id="problem" className="section wrap">
+        <Data />
+      </section>
 
-      <Section id="looking-for" label="Who we want to hear from">
-        {asks.map((a) => (
-          <div key={a.who}>
-            <h3 className="text-base">{a.who}</h3>
-            <p className="mt-1">{a.text}</p>
-          </div>
-        ))}
-        <p>
-          <Link href="/contact" className="underline underline-offset-4 hover:text-accent">
-            Get in touch
-          </Link>
-        </p>
-      </Section>
+      {/* The one dark beat: the answer, stated once, after the evidence. */}
+      <section id="approach" className="on-dark relative overflow-hidden py-(--spacing-beat-sm) lg:py-(--spacing-beat)">
+        {/* The same section before the stain: paper dots on ink, faint and still. */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- a static SVG drawing */}
+        <img src="/art/unstained.svg" alt="" aria-hidden="true" width={1440} height={796} loading="lazy" className="pointer-events-none absolute inset-0 size-full object-cover opacity-[0.11]" />
+        <div className="wrap grid12 relative">
+          <h2 className="col-span-4 text-display-sm lg:col-[1/9] lg:text-display">
+            Automation that raises the standard.
+          </h2>
+          <p className="col-span-4 mt-10 text-lead-sm lg:col-[6/12] lg:mt-16 lg:text-lead">
+            We&apos;re developing an automated solution for the histology lab, designed to fit the
+            workflows, consumables and teams labs already have. It takes on repetitive,
+            hands-on work and delivers consistent, high-quality results on every specimen.
+          </p>
+        </div>
+      </section>
 
-      <Section id="team" label="Team">
+      <section id="why" className="section wrap grid12">
+        <h2 className="col-span-4 text-h2-sm lg:sticky lg:top-28 lg:col-[1/6] lg:self-start lg:text-h2">
+          Digital pathology <span className="whitespace-nowrap">raised the bar</span>
+          <span className="text-ink-2 lg:block"> for every slide.</span>
+        </h2>
+        <div className="col-span-4 mt-6 max-w-measure space-y-6 lg:col-[7/13] lg:mt-0">
+          <p>
+            As labs move to whole-slide imaging and AI-assisted review, the slide is no longer
+            just something a pathologist looks at. It is the input every scanner and algorithm
+            depends on.
+          </p>
+          <p>
+            Variation that a trained eye could work around becomes rescans, failed analyses and
+            delays. Labs are investing heavily downstream, but the slide itself is still made
+            by hand.
+          </p>
+          <p className="font-demi">
+            The workforce gap, rising case volume and the shift to digital all meet at the
+            same step, and they make it the next part of the lab to automate.
+          </p>
+        </div>
+      </section>
+
+      <section id="team" className="section wrap pb-0">
+        <div className="grid12">
+          <h2 className="col-span-4 text-h2-sm lg:col-[1/9] lg:text-h2">
+            Engineers and a lab insider,<span className="text-ink-2 lg:block"> building together.</span>
+          </h2>
+          <p className="col-span-4 mt-6 max-w-measure lg:col-[1/8]">
+            Kaskaraa brings together three engineers and a pathology lab operator. Between
+            us we cover the hardware, the software and the bench where it all has to work.
+          </p>
+        </div>
         <Image
-          src="/images/about1.png"
-          alt="The four founders in a histology lab"
-          width={1200}
-          height={900}
-          className="w-full aspect-[4/3] object-cover object-[center_40%]"
-          sizes="(min-width: 768px) 42rem, 100vw"
+          src="/images/team-lab-wide.jpg"
+          alt="The four Kaskaraa founders standing in a histology laboratory"
+          width={1500}
+          height={938}
+          className="mt-16 block h-auto w-full"
+          sizes="(min-width: 1344px) 1280px, calc(100vw - 2 * var(--pad))"
         />
-        <ul className="space-y-2 text-base">
-          {team.map(([name, line]) => (
-            <li key={name}>
-              <strong>{name}</strong> <span className="text-ink-2">{line}</span>
+        <ul className="mt-16 space-y-2">
+          {team.map((m) => (
+            <li
+              key={m.name}
+              className="grid grid-cols-[7.5rem_1fr] gap-x-4 py-8 lg:grid-cols-12 lg:gap-x-6"
+            >
+              <Image
+                src={`/images/team/mono/${m.image.split("/").pop()!.replace(".png", ".jpg")}`}
+                alt={`Portrait of ${m.name}`}
+                width={480}
+                height={600}
+                className="aspect-[4/5] w-full object-cover lg:col-[1/3]"
+                sizes="190px"
+              />
+              <div className="lg:col-[3/7]">
+                <h3 className="text-h3">{m.name}</h3>
+                <p className="mt-2 text-ink-2">{m.role}</p>
+              </div>
+              <p className="col-span-2 mt-4 max-w-measure lg:col-[7/13] lg:mt-0">{m.bio}</p>
             </li>
           ))}
         </ul>
-        <p>
-          <Link href="/team" className="underline underline-offset-4 hover:text-accent">
-            More about the team
-          </Link>
-        </p>
-      </Section>
+      </section>
 
-      <Section label="Affiliations">
-        <p className="text-base">
-          <a href="https://www.district3.co" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-            District 3 Innovation Centre, Concordia University
-          </a>
-          <span className="text-ink-2"> · </span>
-          <a href="https://linktr.ee/thinkscioutreach" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-            ThinkSci Outreach
-          </a>
+      <section id="affiliations" className="wrap pt-8 pb-12 lg:pt-12 lg:pb-20">
+        <ul className="border-t border-rule">
+          {partners.map((a) => (
+            <li key={a.name}>
+              <a
+                href={a.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid12 min-h-11 items-baseline gap-y-2 py-8"
+              >
+                <span className="label col-span-4 lg:col-[1/4]">{a.role}</span>
+                <span className="link col-span-4 w-fit text-h3 group-hover:decoration-current group-hover:decoration-2 lg:col-[4/13]">
+                  {a.name}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="contact" className="section wrap grid12 lg:grid-rows-[auto_auto_1fr]">
+        <h2 className="col-span-4 text-h2-sm lg:col-[1/8] lg:text-h2">Get in touch</h2>
+        <p className="col-span-4 mt-6 max-w-measure lg:col-[1/8]">
+          Ask, and we&apos;ll walk you through what we&apos;re building. If you work in a
+          histology lab, we&apos;d like to hear from you too.
         </p>
-      </Section>
+        <p className="col-span-4 mt-10 lg:col-[1/9]">
+          <EmailLink />
+        </p>
+
+        {/* News: the one part of the site that changes often. Edit `news` in site.ts. Beside the heading on lg. */}
+        <section aria-label="News" className="col-span-4 mt-20 lg:col-[9/13] lg:row-[1/4] lg:mt-0 lg:self-start">
+          <ol className="border-l border-ink-2">
+            {news.map((n, i) => (
+              <li key={i} className="relative grid grid-cols-[3.5rem_1fr] items-baseline gap-x-4 py-4 pl-6">
+                <span aria-hidden="true" className="tick" />
+                <span className="text-small text-ink-2">{n.date}</span>
+                <span>{n.text}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </section>
     </>
   );
 }
