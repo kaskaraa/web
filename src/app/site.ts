@@ -17,7 +17,7 @@ export const OG_BASE = {
 
 export const TWITTER_BASE = {
   card: "summary_large_image" as const,
-  images: ["/opengraph-image"],
+  images: [{ url: "/opengraph-image", alt: `${COMPANY}: ${TAGLINE}` }],
 };
 
 export const ALTERNATE_TYPES = {

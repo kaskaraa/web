@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
+  alternates: { canonical: null },
   robots: { index: false, follow: false },
 };
 
