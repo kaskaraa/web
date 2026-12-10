@@ -89,7 +89,6 @@ export default function SlideArt() {
 
       <figcaption className="mt-4 sm:absolute sm:top-[40.57%] sm:left-0 sm:mt-0 sm:w-[48%] lg:top-auto lg:bottom-0 lg:w-[60%]">
         <span className="label block">FIG. 1 &nbsp;H&amp;E TISSUE SECTION ON A GLASS SLIDE,<span className="whitespace-nowrap"> 4 {um}.</span></span>
-        <span className="label block">MONTR&Eacute;AL &nbsp;45.50&deg; N &nbsp;73.57&deg; W</span>
       </figcaption>
     </figure>
   );
