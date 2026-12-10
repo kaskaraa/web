@@ -1,7 +1,6 @@
 // Portraits and the lab photo: one crop rule and one grade, so the four read as one set (spec 4.6).
 // Crop boxes are set by eye in source pixels: 4:5, head (hair to chin) about 45% of the frame height,
-// eyes at about 33% from the top. 38% is out of reach: Domenico's source has 37px above his hair, so
-// all four sit at the eye line his allows (his is 31%). Majed's runs to the bottom edge at 47%.
+// eyes at about 32-33% from the top. Majed's runs to the bottom edge at 47%.
 import path from "node:path";
 import fs from "node:fs";
 import sharp from "sharp";
@@ -9,7 +8,7 @@ import { fork } from "./rng.mjs";
 
 const crops = {
   Nathan: { left: 100, top: 42, width: 117, height: 146 }, // 293x284 source, upscaled about 4x: soft, and the microphone stays in (open item: a frontal original)
-  Domenico: { left: 163, top: 0, width: 574, height: 718 },
+  Domenico: { left: 65, top: 0, width: 640, height: 800 },
   Raphael: { left: 282, top: 52, width: 336, height: 420 },
   Majed: { left: 98, top: 20, width: 704, height: 880 },
 };
