@@ -23,8 +23,8 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          // Satori cannot read CSS variables: these copy --color-ink and --color-paper in globals.css.
-          background: "#141617",
+          // Satori cannot read CSS variables: these copy --color-accent and --color-paper in globals.css.
+          background: "#4a2d7a",
           color: "#f3f4f3",
           padding: 72,
           fontFamily: "Avenir",
@@ -37,7 +37,7 @@ export default async function Image() {
         <div style={{ display: "flex", fontSize: 84, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>
           {TAGLINE}
         </div>
-        <div style={{ display: "flex", fontSize: 30, fontWeight: 300, color: "#a9adaf" }}>
+        <div style={{ display: "flex", fontSize: 30, fontWeight: 300 }}>
           Montreal, Canada · kaskaraa.com
         </div>
       </div>

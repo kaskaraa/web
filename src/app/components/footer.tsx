@@ -5,7 +5,8 @@ const quiet = "max-md:inline-flex max-md:min-h-11 max-md:items-center underline-
 
 export default function Footer() {
   return (
-    <footer className="border-t border-rule bg-paper">
+    <footer className="bg-paper">
+      <div aria-hidden="true" className="hatch h-2" />
       <div className="wrap">
         <div className="grid12 gap-y-8 pt-12 pb-16">
           <p className="col-span-2 lg:col-[1/4]">
